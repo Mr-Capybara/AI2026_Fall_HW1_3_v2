@@ -1,0 +1,1017 @@
+{
+  "format": "AI2026_HW3_calculation",
+  "identity": {
+    "mode": "student",
+    "student_id": "2023010372",
+    "version": "2026-fall-hw3-v3"
+  },
+  "question_id": "12c9ecd8a72f891e",
+  "question": {
+    "identity": {
+      "mode": "student",
+      "student_id": "2023010372",
+      "version": "2026-fall-hw3-v3"
+    },
+    "question_id": "12c9ecd8a72f891e",
+    "sections": [
+      {
+        "id": "nnA",
+        "title": "2A 逐位置前馈网络",
+        "points": 7,
+        "source": "",
+        "text": "Transformer中的逐位置前馈网络（FFN）对序列中的每个token使用同一个两层MLP。两个全连接层之间使用ReLU，均不使用偏置，输出维度与输入维度相同。",
+        "table": {
+          "headers": [
+            "项目",
+            "配置"
+          ],
+          "rows": [
+            [
+              "序列长度",
+              "6"
+            ],
+            [
+              "每个token的特征维度",
+              "4"
+            ],
+            [
+              "第一个全连接层",
+              "4 → 12"
+            ],
+            [
+              "中间激活函数",
+              "ReLU"
+            ],
+            [
+              "第二个全连接层",
+              "12 → 4"
+            ]
+          ]
+        },
+        "visual": {
+          "kind": "ffn"
+        },
+        "fields": [
+          {
+            "id": "nnA.locality",
+            "label": "只改变第5个token的输入向量，哪些位置的FFN输出可能改变？",
+            "points": 2,
+            "hint": "先判断FFN是否在不同token之间传递信息。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "all",
+                "label": "所有token对应的输出都可能改变"
+              },
+              {
+                "value": "none",
+                "label": "所有位置的输出都不会改变"
+              },
+              {
+                "value": "neighbors",
+                "label": "只可能影响第4、6个token对应的输出"
+              },
+              {
+                "value": "one",
+                "label": "只可能影响第5个token对应的输出"
+              }
+            ],
+            "label_html": "只改变第5个token的输入向量，哪些位置的FFN输出可能改变？"
+          },
+          {
+            "id": "nnA.params",
+            "label": "该FFN的可学习参数总数",
+            "points": 1,
+            "hint": "统计两层权重，注意同一组权重在不同位置的使用方式。",
+            "kind": "number",
+            "label_html": "该FFN的可学习参数总数"
+          },
+          {
+            "id": "nnA.sharing",
+            "label": "将序列长度由6增加到12，其余配置不变，参数量和前向计算量分别怎样变化？",
+            "points": 1,
+            "hint": "区分参数的数量与一组参数参与运算的次数。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "same_more",
+                "label": "参数量不变，计算量变为原来的2倍"
+              },
+              {
+                "value": "both_same",
+                "label": "参数量和计算量都不变"
+              },
+              {
+                "value": "both_more",
+                "label": "参数量和计算量都变为原来的2倍"
+              },
+              {
+                "value": "more_same",
+                "label": "参数量变为原来的2倍，计算量不变"
+              }
+            ],
+            "label_html": "将序列长度由6增加到12，其余配置不变，参数量和前向计算量分别怎样变化？"
+          },
+          {
+            "id": "nnA.linearity",
+            "label": "删除两层之间的ReLU后，能否用一个不含偏置的全连接层表示同一映射？",
+            "points": 1,
+            "hint": "考虑两个线性变换的复合。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "no_depth",
+                "label": "不可以，只要有两层就一定是非线性映射"
+              },
+              {
+                "value": "no_sharing",
+                "label": "不可以，位置之间共享参数会引入非线性"
+              },
+              {
+                "value": "yes",
+                "label": "可以，两层权重的乘积可以作为新层的权重"
+              }
+            ],
+            "label_html": "删除两层之间的ReLU后，能否用一个不含偏置的全连接层表示同一映射？"
+          },
+          {
+            "id": "nnA.gradient",
+            "label": "第5个token的第3个隐藏单元在ReLU前的值为-1。只考虑数据损失，以下说法哪项正确？",
+            "points": 2,
+            "hint": "区分单个token的梯度贡献与共享参数收到的总梯度。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "nonzero_loss",
+                "label": "只要损失不为0，每个token经每个隐藏单元传回的梯度都不为0"
+              },
+              {
+                "value": "local_zero",
+                "label": "该token经此单元传回的梯度为0，但共享权重仍可能收到其他token的梯度"
+              },
+              {
+                "value": "all_zero",
+                "label": "该单元输入侧的共享权重在本次反向传播中的梯度一定全部为0"
+              },
+              {
+                "value": "learning_rate",
+                "label": "只要增大学习率，该token就能经此单元传回非零梯度"
+              }
+            ],
+            "label_html": "第5个token的第3个隐藏单元在ReLU前的值为-1。只考虑数据损失，以下说法哪项正确？"
+          }
+        ],
+        "display_data": {
+          "n": 6,
+          "d": 4,
+          "hidden": 12,
+          "token": 5,
+          "unit": 3,
+          "multiple": 2,
+          "negative": -1
+        },
+        "statement_html": "<p>Transformer中的逐位置前馈网络（FFN）对序列中的每个token使用同一个两层MLP。两个全连接层之间使用ReLU，均不使用偏置，输出维度与输入维度相同。</p><p>本题仅考虑FFN子层，不包含注意力、残差连接、归一化或Dropout。token的位置从1开始编号。</p>"
+      },
+      {
+        "id": "nnB",
+        "title": "2B 低秩微调（LoRA）",
+        "points": 8,
+        "source": "",
+        "text": "小宣希望使用LoRA微调一个预训练线性层。输入为x，输出为y，冻结原权重W₀，使用低秩分支BA表示权重变化。各矩阵的形状与初始值如下。",
+        "table": {
+          "headers": [
+            "参数",
+            "形状",
+            "初始值"
+          ],
+          "rows": [
+            [
+              "W₀",
+              "8 × 8",
+              "预训练权重"
+            ],
+            [
+              "A",
+              "4 × 8",
+              "较小的随机值"
+            ],
+            [
+              "B",
+              "8 × 4",
+              "全0"
+            ]
+          ]
+        },
+        "visual": null,
+        "fields": [
+          {
+            "id": "nnB.trainable",
+            "label": "按照LoRA的设置，应更新哪些参数？",
+            "points": 1,
+            "hint": "区分原有权重与低秩分支中的参数。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "b",
+                "label": "始终只更新B，A不参与训练"
+              },
+              {
+                "value": "all",
+                "label": "同时更新W₀、A、B"
+              },
+              {
+                "value": "ab",
+                "label": "只更新A、B"
+              },
+              {
+                "value": "base",
+                "label": "只更新W₀"
+              }
+            ],
+            "label_html": "按照LoRA的设置，应更新哪些参数？"
+          },
+          {
+            "id": "nnB.params",
+            "label": "该LoRA分支的可训练参数总数",
+            "points": 1,
+            "hint": "按矩阵形状统计需要训练的参数。",
+            "kind": "number",
+            "label_html": "该LoRA分支的可训练参数总数"
+          },
+          {
+            "id": "nnB.initial",
+            "label": "使用表中的初始值进行第一次前向传播，输出与原预训练线性层相比如何？",
+            "points": 1,
+            "hint": "检查初始的低秩分支对输出有什么贡献。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "different",
+                "label": "一定不同，因为A使用了随机初始值"
+              },
+              {
+                "value": "invalid",
+                "label": "无法计算，因为A和B的形状不同"
+              },
+              {
+                "value": "same",
+                "label": "完全相同"
+              },
+              {
+                "value": "zero",
+                "label": "输出一定为0，因为B为0"
+              }
+            ],
+            "label_html": "使用表中的初始值进行第一次前向传播，输出与原预训练线性层相比如何？"
+          },
+          {
+            "id": "nnB.gradient",
+            "label": "设损失对输出的梯度g不为零，且Ax不为零。使用表中的初始值，第一次反向传播关于A、B的梯度分别怎样？",
+            "points": 2,
+            "hint": "沿两次矩阵乘法的依赖关系应用链式法则。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "both_zero",
+                "label": "关于A、B的梯度都为0"
+              },
+              {
+                "value": "a_zero",
+                "label": "关于A的梯度为0，关于B的梯度不为0"
+              },
+              {
+                "value": "neither_zero",
+                "label": "关于A、B的梯度都不为0"
+              },
+              {
+                "value": "b_zero",
+                "label": "关于A的梯度不为0，关于B的梯度为0"
+              }
+            ],
+            "label_html": "设损失对输出的梯度g不为零，且Ax不为零。使用表中的初始值，第一次反向传播关于A、B的梯度分别怎样？"
+          },
+          {
+            "id": "nnB.both_zero",
+            "label": "若将A、B都初始化为全0，仅用数据损失的梯度进行普通SGD更新，能否离开这个初始状态？",
+            "points": 1,
+            "hint": "检查两组参数在初始时能否获得梯度。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "larger_lr",
+                "label": "只要学习率足够大就可以"
+              },
+              {
+                "value": "stuck",
+                "label": "不能，两组参数都无法获得非零梯度"
+              },
+              {
+                "value": "learn",
+                "label": "可以，A、B会在第一次更新时同时变为非零"
+              }
+            ],
+            "label_html": "若将A、B都初始化为全0，仅用数据损失的梯度进行普通SGD更新，能否离开这个初始状态？"
+          },
+          {
+            "id": "nnB.merge",
+            "label": "训练后固定所有参数，将W₀与BA相加并合并成一个线性层。对相同输入，新层的输出与原来的两条分支相比如何？",
+            "points": 2,
+            "hint": "考虑矩阵乘法对加法的分配关系。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "twice",
+                "label": "变为原来的两倍，因为两条分支都被保留"
+              },
+              {
+                "value": "approx",
+                "label": "只能近似相同，因为低秩分支无法与原权重相加"
+              },
+              {
+                "value": "same",
+                "label": "完全相同，可以用合并后的权重直接推理"
+              },
+              {
+                "value": "base_only",
+                "label": "只剩下原预训练层的输出，低秩分支的效果会消失"
+              }
+            ],
+            "label_html": "训练后固定所有参数，将W₀与BA相加并合并成一个线性层。对相同输入，新层的输出与原来的两条分支相比如何？"
+          }
+        ],
+        "display_data": {
+          "out_dim": 8,
+          "in_dim": 8,
+          "rank": 4
+        },
+        "statement_html": "<p>小宣希望使用LoRA微调一个预训练线性层。输入为x，输出为y，冻结原权重W₀，使用低秩分支BA表示权重变化。各矩阵的形状与初始值如下。</p><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mi>y</mi><mo>=</mo><mo>(</mo><msub><mi>W</mi><mn>0</mn></msub><mo>+</mo><mi>B</mi><mi>A</mi><mo>)</mo><mi>x</mi></mrow></math><p>不考虑偏置、Dropout、缩放系数和正则化；只考虑数据损失。涉及两种实现的输出比较时，均不考虑浮点误差。</p>"
+      },
+      {
+        "id": "atA",
+        "title": "3A 因果掩码与注意力机制",
+        "points": 8,
+        "source": "",
+        "text": "考虑将“他｜喜欢｜苹果”翻译为英文，三个中文 token 组成当前输入前缀。K、V 的行依次对应这三个 token；每个 query 和 key 的维度为 4。请构造一个非零 q₃，使“他”的注意力权重严格大于其余两个 token，且 ‖q₃‖₂≤1。只需给出一种可行构造，不要求使该权重达到全局最大值。",
+        "table": null,
+        "visual": null,
+        "fields": [
+          {
+            "id": "atA.mask",
+            "label": "并行计算三个位置时，位置 2 的 query 可以使用哪些 key？",
+            "points": 2,
+            "hint": "判断哪些位置的信息在预测下一个 token 时已经可用。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "all",
+                "label": "位置 1、2、3；训练时已经知道整个句子，所以无需屏蔽"
+              },
+              {
+                "value": "zero_score",
+                "label": "三个位置均参与归一化，只将位置 3 的分数改为 0"
+              },
+              {
+                "value": "past_only",
+                "label": "仅位置 1；当前位置也必须屏蔽"
+              },
+              {
+                "value": "past_self",
+                "label": "仅位置 1、2；位置 3 在 Softmax 前被屏蔽"
+              }
+            ],
+            "label_html": "并行计算三个位置时，位置 2 的 query 可以使用哪些 key？"
+          },
+          {
+            "id": "atA.query",
+            "label": "填写 q₃ 的四个分量",
+            "points": 4,
+            "hint": "比较 q 与各 key 的点积，同时检查完整向量的范数。",
+            "kind": "vector",
+            "label_html": "填写 q₃ 的四个分量"
+          },
+          {
+            "id": "atA.output",
+            "label": "使用你填写的 q₃，填写注意力输出 y₃ 的四个分量",
+            "points": 2,
+            "hint": "输出应与自己填写的 query 一致；可见位置的权重应归一化。",
+            "kind": "vector",
+            "label_html": "使用你填写的 q₃，填写注意力输出 y₃ 的四个分量"
+          }
+        ],
+        "display_data": {
+          "k": [
+            [
+              0,
+              2,
+              2,
+              0
+            ],
+            [
+              -2,
+              0,
+              -2,
+              -2
+            ],
+            [
+              0,
+              -2,
+              0,
+              2
+            ]
+          ],
+          "v": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0
+            ]
+          ],
+          "tokens": [
+            "他",
+            "喜欢",
+            "苹果"
+          ]
+        },
+        "statement_html": "<p>考虑将“他｜喜欢｜苹果”翻译为英文，三个中文 token 组成当前输入前缀。K、V 的行依次对应这三个 token；每个 query 和 key 的维度为 4。请构造一个非零 q₃，使“他”的注意力权重严格大于其余两个 token，且 ‖q₃‖₂≤1。只需给出一种可行构造，不要求使该权重达到全局最大值。</p><p>矩阵每行对应的 token 顺序：他 → 喜欢 → 苹果。</p><div class=\"math-block\"><span class=\"math-caption\">K 矩阵</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>[</mo><mtable columnspacing=\"0.9em\" rowspacing=\"0.35em\"><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>-2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>-2</mn></mtd><mtd><mn>-2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>-2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></math></div><div class=\"math-block\"><span class=\"math-caption\">V 矩阵</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>[</mo><mtable columnspacing=\"0.9em\" rowspacing=\"0.35em\"><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr></mtable><mo>]</mo></mrow></math></div><p>向量填写四个分量，以逗号分隔，可使用分数。query 与输出分别计分；输出按你实际填写的 query 核对，不限定唯一构造。构造时请保留范数余量，避免舍入后超出约束。</p>"
+      },
+      {
+        "id": "atB",
+        "title": "3B 多头注意力",
+        "points": 7,
+        "source": "",
+        "text": "生成“He”后，输入前缀变为“他｜喜欢｜苹果｜He”。K、V 已是投影结果，前两列与后两列分别属于两个头。请构造一个非零 q₄，满足完整四维向量的 ‖q₄‖₂≤1；第 1 个头对“喜欢”的权重严格最大，第 2 个头对“He”的权重严格最大。",
+        "table": null,
+        "visual": {
+          "kind": "heads"
+        },
+        "fields": [
+          {
+            "id": "atB.query",
+            "label": "填写 q₄ 的四个分量",
+            "points": 3,
+            "hint": "两个头分别比较自己的点积；范数约束作用于完整 q₄。",
+            "kind": "vector",
+            "label_html": "填写 q₄ 的四个分量"
+          },
+          {
+            "id": "atB.output",
+            "label": "使用你填写的 q₄，填写两个头依次拼接后的四维输出",
+            "points": 2,
+            "hint": "各头使用自己的 key 维度缩放并独立归一化，最后按头编号拼接。",
+            "kind": "vector",
+            "label_html": "使用你填写的 q₄，填写两个头依次拼接后的四维输出"
+          },
+          {
+            "id": "atB.heads",
+            "label": "哪一种计算方式符合本题的多头注意力？",
+            "points": 2,
+            "hint": "多个头需要形成各自的注意力分布。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "independent",
+                "label": "每头用二维点积除以 √2，分别 Softmax，再分别加权并拼接"
+              },
+              {
+                "value": "shared",
+                "label": "先计算四维点积并 Softmax，两头共享该分布，再拆分输出"
+              },
+              {
+                "value": "full_scale",
+                "label": "每头独立计算，但都按完整四维 key 除以 2"
+              },
+              {
+                "value": "add",
+                "label": "各头独立计算后将两个二维输出相加，得到最终二维输出"
+              }
+            ],
+            "label_html": "哪一种计算方式符合本题的多头注意力？"
+          }
+        ],
+        "display_data": {
+          "k": [
+            [
+              0,
+              2,
+              2,
+              0
+            ],
+            [
+              -2,
+              0,
+              -2,
+              -2
+            ],
+            [
+              0,
+              -2,
+              0,
+              2
+            ],
+            [
+              2,
+              0,
+              2,
+              2
+            ]
+          ],
+          "v": [
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              2
+            ]
+          ],
+          "tokens": [
+            "他",
+            "喜欢",
+            "苹果",
+            "He"
+          ]
+        },
+        "statement_html": "<p>生成“He”后，输入前缀变为“他｜喜欢｜苹果｜He”。K、V 已是投影结果，前两列与后两列分别属于两个头。请构造一个非零 q₄，满足完整四维向量的 ‖q₄‖₂≤1；第 1 个头对“喜欢”的权重严格最大，第 2 个头对“He”的权重严格最大。</p><p>矩阵每行对应的 token 顺序：他 → 喜欢 → 苹果 → He。</p><div class=\"math-block\"><span class=\"math-caption\">K 矩阵</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>[</mo><mtable columnspacing=\"0.9em\" rowspacing=\"0.35em\"><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>-2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>-2</mn></mtd><mtd><mn>-2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>-2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></math></div><div class=\"math-block\"><span class=\"math-caption\">V 矩阵</span><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mo>[</mo><mtable columnspacing=\"0.9em\" rowspacing=\"0.35em\"><mtr><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>2</mn></mtd></mtr></mtable><mo>]</mo></mrow></math></div><p>向量填写四个分量，以逗号分隔，可使用分数。query 与输出分别计分；输出按你实际填写的 query 核对，不限定唯一构造。构造时请保留范数余量，避免舍入后超出约束。</p><p>q₄、K、V 都按前两列与后两列拆成两个头；每个头内部只在 token 维度上归一化。</p>"
+      },
+      {
+        "id": "atC",
+        "title": "3C LLM解码",
+        "points": 6,
+        "source": "",
+        "text": "下表给出同一步、同一组固定 logits 在 T=1 时的输出概率，候选仅有 A–E。可上网学习LLM Decode 参数的含义，并回答下列问题。",
+        "table": {
+          "headers": [
+            "候选 token",
+            "T=1 的概率"
+          ],
+          "rows": [
+            [
+              "A",
+              "24%"
+            ],
+            [
+              "B",
+              "42%"
+            ],
+            [
+              "E",
+              "10%"
+            ],
+            [
+              "C",
+              "17%"
+            ],
+            [
+              "D",
+              "7%"
+            ]
+          ]
+        },
+        "visual": null,
+        "fields": [
+          {
+            "id": "atC.greedy",
+            "label": "贪心解码输出哪个 token？",
+            "points": 1,
+            "hint": "贪心解码只看本步概率最大者。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "D",
+                "label": "D"
+              },
+              {
+                "value": "C",
+                "label": "C"
+              },
+              {
+                "value": "B",
+                "label": "B"
+              },
+              {
+                "value": "A",
+                "label": "A"
+              },
+              {
+                "value": "E",
+                "label": "E"
+              }
+            ],
+            "label_html": "贪心解码输出哪个 token？"
+          },
+          {
+            "id": "atC.topk",
+            "label": "Top-k（k=2）可能采样到哪些 token？",
+            "points": 1,
+            "hint": "填写保留集合，不是一次随机采样的结果；顺序不限。",
+            "kind": "tokens",
+            "label_html": "Top-k（k=2）可能采样到哪些 token？"
+          },
+          {
+            "id": "atC.topp",
+            "label": "Top-p（p=0.9）可能采样到哪些 token？",
+            "points": 1,
+            "hint": "先排序，再找满足累计概率阈值的最短前缀。",
+            "kind": "tokens",
+            "label_html": "Top-p（p=0.9）可能采样到哪些 token？"
+          },
+          {
+            "id": "atC.renormalized",
+            "label": "仅做 Top-k（k=2）后，采样到 A 的概率",
+            "points": 1,
+            "hint": "截断后应重新归一化，分母不再包括被删除的候选。",
+            "kind": "number",
+            "label_html": "仅做 Top-k（k=2）后，采样到 A 的概率"
+          },
+          {
+            "id": "atC.temperature",
+            "label": "保持 logits 固定，将 T 从 1 升至 2，哪项判断正确？",
+            "points": 2,
+            "hint": "分别考虑概率的集中程度、token 排序和贪心决策；升温不指定某次采样结果。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "topk_count",
+                "label": "升温会让固定 k 的 Top-k 保留更多 token"
+              },
+              {
+                "value": "always_tail",
+                "label": "升温后每次随机采样都会选中原来概率最小的 token"
+              },
+              {
+                "value": "rank_same",
+                "label": "分布更平缓，排序不变；贪心结果不变，但随机采样的概率改变"
+              },
+              {
+                "value": "greedy_changes",
+                "label": "分布更平缓，因此贪心解码会改选概率较小的 token"
+              }
+            ],
+            "label_html": "保持 logits 固定，将 T 从 1 升至 2，哪项判断正确？"
+          }
+        ],
+        "display_data": {
+          "k": 2,
+          "threshold": 0.9,
+          "probability_token": "A"
+        },
+        "statement_html": "<p>下表给出同一步、同一组固定 logits 在 T=1 时的输出概率，候选仅有 A–E。可上网学习LLM Decode 参数的含义，并回答下列问题。</p><p>本题 Top-k 的 k=2，Top-p 的 p=0.9。集合用 token 名称填写，如 A,C，顺序不限。</p><p>温度仅改变输出 logits 的缩放；本小题与注意力矩阵的计算相互独立。</p>"
+      },
+      {
+        "id": "atD",
+        "title": "3D 贪心解码与束搜索",
+        "points": 4,
+        "source": "",
+        "text": "考虑一个恰好生成两个 token 后停止的模型。第一步候选为 A、B；第二步候选为 X、Y。下表列出全部条件概率。用序列联合概率评分。束宽为 B 的搜索每步保留联合概率最大的B个前缀，最后返回评分最高的完整序列。",
+        "table": {
+          "headers": [
+            "生成条件",
+            "候选",
+            "概率"
+          ],
+          "rows": [
+            [
+              "第一步",
+              "A / B",
+              "0.55 / 0.45"
+            ],
+            [
+              "第一步已生成 A",
+              "X / Y",
+              "0.55 / 0.45"
+            ],
+            [
+              "第一步已生成 B",
+              "X / Y",
+              "0.85 / 0.15"
+            ]
+          ]
+        },
+        "visual": null,
+        "fields": [
+          {
+            "id": "atD.greedy",
+            "label": "逐步贪心解码返回哪条序列？",
+            "points": 1,
+            "hint": "每一步只保留当前条件概率最大的候选。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "B→X",
+                "label": "B→X"
+              },
+              {
+                "value": "B→Y",
+                "label": "B→Y"
+              },
+              {
+                "value": "A→X",
+                "label": "A→X"
+              },
+              {
+                "value": "A→Y",
+                "label": "A→Y"
+              }
+            ],
+            "label_html": "逐步贪心解码返回哪条序列？"
+          },
+          {
+            "id": "atD.beam",
+            "label": "束宽为 2 的搜索最终返回哪条序列？",
+            "points": 2,
+            "hint": "先保留两个前缀，再比较完整序列的联合概率。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "B→X",
+                "label": "B→X"
+              },
+              {
+                "value": "A→Y",
+                "label": "A→Y"
+              },
+              {
+                "value": "B→Y",
+                "label": "B→Y"
+              },
+              {
+                "value": "A→X",
+                "label": "A→X"
+              }
+            ],
+            "label_html": "束宽为 2 的搜索最终返回哪条序列？"
+          },
+          {
+            "id": "atD.guarantee",
+            "label": "从本例可以得出什么结论？",
+            "points": 1,
+            "hint": "区分本例的搜索结果与一般有限束宽搜索的保证。",
+            "kind": "choice",
+            "options": [
+              {
+                "value": "sampling",
+                "label": "束搜索是按概率随机选择两个 token，因此每次结果都不同"
+              },
+              {
+                "value": "limited",
+                "label": "保留多个前缀可找到贪心遗漏的更优序列，但一般有限束宽仍不保证全局最优"
+              },
+              {
+                "value": "guarantee",
+                "label": "只要束宽大于 1，任意生成长度下都能保证找到全局最优序列"
+              }
+            ],
+            "label_html": "从本例可以得出什么结论？"
+          }
+        ],
+        "display_data": {
+          "pa": 0.55,
+          "pax": 0.55,
+          "pbx": 0.85
+        },
+        "statement_html": "<p>考虑一个恰好生成两个 token 后停止的模型。第一步候选为 A、B；第二步候选为 X、Y。下表列出全部条件概率。用序列联合概率评分。束宽为 B 的搜索每步保留联合概率最大的B个前缀，最后返回评分最高的完整序列。</p>"
+      }
+    ],
+    "source_label": "学号 2023010372",
+    "tolerance": "数值可填整数、小数或分数；近似结果四舍五入保留至少 3 位小数，整数和精确有限小数无需补零。绝对容差 0.0005，相对容差 0.0001（边界含极小浮点误差余量）。"
+  },
+  "answers": {
+    "nnA.locality": "one",
+    "nnA.params": "96",
+    "nnA.sharing": "same_more",
+    "nnA.linearity": "yes",
+    "nnA.gradient": "local_zero",
+    "nnB.trainable": "ab",
+    "nnB.params": "64",
+    "nnB.initial": "same",
+    "nnB.gradient": "a_zero",
+    "nnB.both_zero": "stuck",
+    "nnB.merge": "same",
+    "atA.mask": "past_self",
+    "atA.query": "0,0.5,0.5,0",
+    "atA.output": "1.3829, 0.3086, 0.3086, 0",
+    "atB.query": "-0.5, 0, 0.5, 0.5",
+    "atB.output": "0.4424, 0.8972, 0.4822, 0.9779",
+    "atB.heads": "independent",
+    "atC.greedy": "B",
+    "atC.topk": "A,B",
+    "atC.topp": "A,B,C,E",
+    "atC.renormalized": "0.3636",
+    "atC.temperature": "rank_same",
+    "atD.greedy": "A→X",
+    "atD.beam": "B→X",
+    "atD.guarantee": "limited"
+  },
+  "result": {
+    "identity": {
+      "mode": "student",
+      "student_id": "2023010372",
+      "version": "2026-fall-hw3-v3"
+    },
+    "question_id": "12c9ecd8a72f891e",
+    "fields": {
+      "nnA.locality": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 2
+      },
+      "nnA.params": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "nnA.sharing": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "nnA.linearity": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "nnA.gradient": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 2
+      },
+      "nnB.trainable": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "nnB.params": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "nnB.initial": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "nnB.gradient": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 2
+      },
+      "nnB.both_zero": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "nnB.merge": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 2
+      },
+      "atA.mask": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 2
+      },
+      "atA.query": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 4
+      },
+      "atA.output": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 2
+      },
+      "atB.query": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 3
+      },
+      "atB.output": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 2
+      },
+      "atB.heads": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 2
+      },
+      "atC.greedy": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "atC.topk": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "atC.topp": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "atC.renormalized": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "atC.temperature": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 2
+      },
+      "atD.greedy": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      },
+      "atD.beam": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 2
+      },
+      "atD.guarantee": {
+        "state": "correct",
+        "message": "正确",
+        "earned": 1
+      }
+    },
+    "sections": {
+      "nnA": {
+        "passed": true,
+        "earned": 7,
+        "total": 7
+      },
+      "nnB": {
+        "passed": true,
+        "earned": 8,
+        "total": 8
+      },
+      "atA": {
+        "passed": true,
+        "earned": 8,
+        "total": 8
+      },
+      "atB": {
+        "passed": true,
+        "earned": 7,
+        "total": 7
+      },
+      "atC": {
+        "passed": true,
+        "earned": 6,
+        "total": 6
+      },
+      "atD": {
+        "passed": true,
+        "earned": 4,
+        "total": 4
+      }
+    },
+    "topics": {
+      "nn": {
+        "passed": true,
+        "earned": 15,
+        "complete_check": true,
+        "total": 15
+      },
+      "at": {
+        "passed": true,
+        "earned": 25,
+        "complete_check": true,
+        "total": 25
+      }
+    },
+    "all_correct": true
+  }
+}
