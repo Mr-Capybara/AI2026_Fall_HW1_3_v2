@@ -275,7 +275,7 @@ class AlphaZeroParallel:
             return result[0]
         return result
     
-    def evaluate(self, show_log:bool=True):
+    def evaluate(self, show_log:bool=True, checkpoint_filename:str='best.pth.tar'):
         n_run = self.config.n_match_eval
         assert n_run % 2 == 0
         n_run = n_run // 2
@@ -285,7 +285,7 @@ class AlphaZeroParallel:
         for work_cnt, (parent_pipe, _) in zip(repeat_num, self.pipes):
             if work_cnt <= 0:
                 continue
-            parent_pipe.send(('load_net', ""))
+            parent_pipe.send(('load_net', checkpoint_filename))
             parent_pipe.send(('pit_eval', work_cnt*2))
         
         total_result = ans_pack()
@@ -374,8 +374,8 @@ class AlphaZeroParallel:
                     "p1_win":second_result[1], "p2_win":second_result[0], "draw":second_result[2]
                 })
         for ckpt_i in tqdm(all_checkpoints, desc="Evaluate all checkpoints with baseline"):
-            self.net.load_checkpoint(folder=self.config.checkpoint_path, filename=ckpt_i)
-            result, first_result, second_result = self.evaluate(show_log=False)
+            # 评测在工作进程执行，需显式传入当前历史模型，避免重复评测 best。
+            result, first_result, second_result = self.evaluate(show_log=False, checkpoint_filename=ckpt_i)
             results.append({
                     "p1":ckpt_i, "p2":"baseline",
                     "p1_win":first_result[0], "p2_win":first_result[1], "draw":first_result[2]
