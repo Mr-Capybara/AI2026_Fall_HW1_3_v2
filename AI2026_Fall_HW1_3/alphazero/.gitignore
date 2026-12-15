@@ -13,4 +13,13 @@ env/gobang/gobangboard.cpp
 env/tictactoe/tictactoeboard.cpp
 env/go/goboard.cpp
 /hw*
-/checkpoint/
+/checkpoint/**
+!/checkpoint/mlp_7x7_3layers_exfeat_1/
+!/checkpoint/mynet/
+!/checkpoint/*/experiment.json
+!/checkpoint/*/training_metrics.json
+!/checkpoint/*/eval_results.json
+!/checkpoint/*/elo.json
+!/checkpoint/*/log.txt
+!/checkpoint/head_to_head.json
+!/checkpoint/mynet/best.pth.tar

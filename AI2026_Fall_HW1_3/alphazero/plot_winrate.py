@@ -1,4 +1,4 @@
-"""从训练日志里读出每次接受新模型后对 Random Player 的胜率，画成曲线。
+"""从训练日志里读出每轮当前最佳模型对 Random Player 的胜率，画成曲线。
 
 用法：python plot_winrate.py checkpoint/mynet/log.txt [checkpoint/mlp_7x7_3layers_exfeat_1/log.txt ...]
 """

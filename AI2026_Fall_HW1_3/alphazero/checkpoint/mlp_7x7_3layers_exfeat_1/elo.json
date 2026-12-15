@@ -1,0 +1,77 @@
+[
+  {
+    "checkpoint": "iter_0000.pth.tar",
+    "iteration": 0,
+    "elo": 1415.0513916015625
+  },
+  {
+    "checkpoint": "iter_0001.pth.tar",
+    "iteration": 1,
+    "elo": 1293.502685546875
+  },
+  {
+    "checkpoint": "iter_0004.pth.tar",
+    "iteration": 4,
+    "elo": 1262.4788818359375
+  },
+  {
+    "checkpoint": "iter_0005.pth.tar",
+    "iteration": 5,
+    "elo": 1266.600341796875
+  },
+  {
+    "checkpoint": "iter_0007.pth.tar",
+    "iteration": 7,
+    "elo": 1394.60009765625
+  },
+  {
+    "checkpoint": "iter_0008.pth.tar",
+    "iteration": 8,
+    "elo": 1363.2603759765625
+  },
+  {
+    "checkpoint": "iter_0011.pth.tar",
+    "iteration": 11,
+    "elo": 1365.3778076171875
+  },
+  {
+    "checkpoint": "iter_0012.pth.tar",
+    "iteration": 12,
+    "elo": 1407.98046875
+  },
+  {
+    "checkpoint": "iter_0013.pth.tar",
+    "iteration": 13,
+    "elo": 1459.00732421875
+  },
+  {
+    "checkpoint": "iter_0016.pth.tar",
+    "iteration": 16,
+    "elo": 1497.072021484375
+  },
+  {
+    "checkpoint": "iter_0018.pth.tar",
+    "iteration": 18,
+    "elo": 1468.097900390625
+  },
+  {
+    "checkpoint": "iter_0021.pth.tar",
+    "iteration": 21,
+    "elo": 1574.8719482421875
+  },
+  {
+    "checkpoint": "iter_0025.pth.tar",
+    "iteration": 25,
+    "elo": 1613.047607421875
+  },
+  {
+    "checkpoint": "iter_0026.pth.tar",
+    "iteration": 26,
+    "elo": 1707.5177001953125
+  },
+  {
+    "checkpoint": "iter_0028.pth.tar",
+    "iteration": 28,
+    "elo": 1691.6368408203125
+  }
+]

@@ -1,0 +1,2290 @@
+[
+  {
+    "iteration": 0,
+    "accepted": true,
+    "wins": 17,
+    "losses": 3,
+    "draws": 0,
+    "seconds": 0.0
+  },
+  {
+    "iteration": 1,
+    "accepted": false,
+    "wins": 18,
+    "losses": 2,
+    "draws": 0,
+    "black": [
+      8,
+      2,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      12,
+      8,
+      0
+    ],
+    "seconds": 59.755868434906006,
+    "samples": 6040,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 3.834985499686383,
+        "value_loss": 0.5318882868010947
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 3.7462816593494823,
+        "value_loss": 0.2587100514706145
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 3.659155064440788,
+        "value_loss": 0.1904655227318723
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 3.5538037229091564,
+        "value_loss": 0.14387121400300493
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 3.4756810918767402,
+        "value_loss": 0.12566014442672122
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 3.400262655095851,
+        "value_loss": 0.1163934663413687
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 3.364460894402037,
+        "value_loss": 0.12235668444253028
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 3.3162933765573706,
+        "value_loss": 0.11215671136024151
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 3.2858229748746184,
+        "value_loss": 0.09241378220154885
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 3.2486869730847947,
+        "value_loss": 0.09336283180783404
+      }
+    ]
+  },
+  {
+    "iteration": 2,
+    "accepted": true,
+    "wins": 17,
+    "losses": 2,
+    "draws": 1,
+    "black": [
+      8,
+      1,
+      1
+    ],
+    "white": [
+      9,
+      1,
+      0
+    ],
+    "update": [
+      6,
+      11,
+      3
+    ],
+    "seconds": 66.89885950088501,
+    "samples": 14880,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 3.777704119682312,
+        "value_loss": 0.6170669937955922
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 3.5522986033867143,
+        "value_loss": 0.30003740066855117
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 3.372813639969661,
+        "value_loss": 0.2237672150006582
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 3.2856333728494316,
+        "value_loss": 0.18827610308754034
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 3.225249181533682,
+        "value_loss": 0.1587062830683486
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 3.182537814666485,
+        "value_loss": 0.14181834687318268
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 3.143483052993643,
+        "value_loss": 0.14070850360239373
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 3.133464745406447,
+        "value_loss": 0.13409977097963466
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 3.131539246131634,
+        "value_loss": 0.12460852407946668
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 3.1152726720119346,
+        "value_loss": 0.12835962113378377
+      }
+    ]
+  },
+  {
+    "iteration": 3,
+    "accepted": false,
+    "wins": 16,
+    "losses": 4,
+    "draws": 0,
+    "black": [
+      9,
+      1,
+      0
+    ],
+    "white": [
+      7,
+      3,
+      0
+    ],
+    "update": [
+      9,
+      4,
+      7
+    ],
+    "seconds": 72.21527981758118,
+    "samples": 23480,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 3.0925967211280363,
+        "value_loss": 0.294220864284234
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 3.0478840343287734,
+        "value_loss": 0.17165897591192214
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 3.0259296581393382,
+        "value_loss": 0.146533269007675
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 3.0030355218981133,
+        "value_loss": 0.12042894041359099
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.9778106837976175,
+        "value_loss": 0.12080148173893085
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.963635951443448,
+        "value_loss": 0.10987105953400253
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.961380708413046,
+        "value_loss": 0.11347077086649306
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.95618344916672,
+        "value_loss": 0.10865465822359903
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.9362092877997727,
+        "value_loss": 0.09710254117113645
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.9242398738861084,
+        "value_loss": 0.09992778191312415
+      }
+    ]
+  },
+  {
+    "iteration": 4,
+    "accepted": true,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      4,
+      15,
+      1
+    ],
+    "seconds": 89.36179113388062,
+    "samples": 32064,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 3.0874438972473146,
+        "value_loss": 0.34899949872493746
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 3.0319032011032103,
+        "value_loss": 0.20883420222997665
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 3.0010691614151,
+        "value_loss": 0.1798320974111557
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.976670265197754,
+        "value_loss": 0.15870249766111375
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.95118901348114,
+        "value_loss": 0.14159730613231658
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.9420604095458986,
+        "value_loss": 0.13247676858305932
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.9200381088256835,
+        "value_loss": 0.12258602093160152
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.9159190158843993,
+        "value_loss": 0.11865113765001296
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.906726872444153,
+        "value_loss": 0.1165226927548647
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.8900400886535644,
+        "value_loss": 0.10788292372226715
+      }
+    ]
+  },
+  {
+    "iteration": 5,
+    "accepted": false,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      10,
+      10,
+      0
+    ],
+    "seconds": 100.07885432243347,
+    "samples": 41720,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.8984666516230657,
+        "value_loss": 0.23709001983587558
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.880918122071486,
+        "value_loss": 0.16851937502622605
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.877506230427669,
+        "value_loss": 0.14677978570644673
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.859413100022536,
+        "value_loss": 0.1321708111350353
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.8566396852640006,
+        "value_loss": 0.13129788199296363
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.8499035871945892,
+        "value_loss": 0.12004847173507396
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.837907393528865,
+        "value_loss": 0.11410768382824384
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.8364930747105523,
+        "value_loss": 0.11741104848109758
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.8295792271540714,
+        "value_loss": 0.10982385313281647
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.82489438863901,
+        "value_loss": 0.10530334764948258
+      }
+    ]
+  },
+  {
+    "iteration": 6,
+    "accepted": true,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      5,
+      15,
+      0
+    ],
+    "seconds": 117.7629132270813,
+    "samples": 51568,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.8945506170614443,
+        "value_loss": 0.30021225008650204
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.8747324599555477,
+        "value_loss": 0.20274221127973266
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.86393434135475,
+        "value_loss": 0.17329011911257583
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.854516530511391,
+        "value_loss": 0.15014662658471373
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.8447113185379638,
+        "value_loss": 0.13796530170968516
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.8313143947231234,
+        "value_loss": 0.13008637637344758
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.824381008670105,
+        "value_loss": 0.12727385264501642
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.8150385422493094,
+        "value_loss": 0.12024384958493473
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.816140597139425,
+        "value_loss": 0.11646426549709554
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.8041893397990743,
+        "value_loss": 0.11215952347352434
+      }
+    ]
+  },
+  {
+    "iteration": 7,
+    "accepted": false,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      12,
+      8,
+      0
+    ],
+    "seconds": 126.60977554321289,
+    "samples": 61096,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.817574137161863,
+        "value_loss": 0.21357868372831704
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.8079542423944055,
+        "value_loss": 0.16256073482756345
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.799690843378223,
+        "value_loss": 0.14239637858275347
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.795553334354105,
+        "value_loss": 0.1327198427600056
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.792436641217278,
+        "value_loss": 0.13081744642034016
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.787692741777912,
+        "value_loss": 0.12477059850559044
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.785298528911183,
+        "value_loss": 0.12316655636271091
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.7790271965962536,
+        "value_loss": 0.11273258556641123
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.7788961013657993,
+        "value_loss": 0.11317952588762877
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.7677594020931475,
+        "value_loss": 0.11183461834299739
+      }
+    ]
+  },
+  {
+    "iteration": 8,
+    "accepted": true,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      3,
+      16,
+      1
+    ],
+    "seconds": 135.0042450428009,
+    "samples": 69920,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.825832490955954,
+        "value_loss": 0.2643266513452425
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.8213514447648884,
+        "value_loss": 0.1952132112022503
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.813213069796999,
+        "value_loss": 0.16955936515888015
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.8095716661585994,
+        "value_loss": 0.15818962358593286
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.803419381707579,
+        "value_loss": 0.14925992452017553
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.7902073851435176,
+        "value_loss": 0.13971694925247313
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.7899045769548243,
+        "value_loss": 0.13646113830226245
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.783186588095221,
+        "value_loss": 0.1322373573091768
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.7843998670578003,
+        "value_loss": 0.12488090485716477
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.7757033651128356,
+        "value_loss": 0.1275599372365099
+      }
+    ]
+  },
+  {
+    "iteration": 9,
+    "accepted": false,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      10,
+      10,
+      0
+    ],
+    "seconds": 147.86060047149658,
+    "samples": 79880,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.785113962797018,
+        "value_loss": 0.1882216084497766
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.7811663215741134,
+        "value_loss": 0.1527104567951308
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.776789440558507,
+        "value_loss": 0.14213737327223405
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.768392500586999,
+        "value_loss": 0.13205952196716306
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.7656999486379132,
+        "value_loss": 0.1291125939311221
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.763569929660895,
+        "value_loss": 0.1263262084685266
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.7602887061926036,
+        "value_loss": 0.12322490520249957
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.7586482476729612,
+        "value_loss": 0.12287446573818436
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.758395640895917,
+        "value_loss": 0.11880641912396711
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.751082323682614,
+        "value_loss": 0.11398291605142638
+      }
+    ]
+  },
+  {
+    "iteration": 10,
+    "accepted": true,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      8,
+      12,
+      0
+    ],
+    "seconds": 148.63067269325256,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.748828482437134,
+        "value_loss": 0.2510435841798782
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.7409658378601076,
+        "value_loss": 0.19021265004873275
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.7354163696289064,
+        "value_loss": 0.1690056318640709
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.731760531234741,
+        "value_loss": 0.15275610968470574
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.7218393741607665,
+        "value_loss": 0.14344426328539847
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.722495162963867,
+        "value_loss": 0.14185566296577454
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.72032721786499,
+        "value_loss": 0.13465059958696365
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.7067259830474852,
+        "value_loss": 0.13130798171162605
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.7069263927459715,
+        "value_loss": 0.12474810548424721
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.7060082847595215,
+        "value_loss": 0.1250095346212387
+      }
+    ]
+  },
+  {
+    "iteration": 11,
+    "accepted": true,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      9,
+      11,
+      0
+    ],
+    "seconds": 151.216237783432,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.6812631256103514,
+        "value_loss": 0.2105316976070404
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.6730612785339356,
+        "value_loss": 0.16327440780997277
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.665324029159546,
+        "value_loss": 0.14927940150499344
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.663949143600464,
+        "value_loss": 0.14291035831570625
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.6608508045196535,
+        "value_loss": 0.13724274923205376
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.6536638027191164,
+        "value_loss": 0.12969840342402458
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.656058429336548,
+        "value_loss": 0.12536174356341362
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.6475866794586183,
+        "value_loss": 0.12414049791693688
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.6453911964416505,
+        "value_loss": 0.12582346810698508
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.6405661109924314,
+        "value_loss": 0.11655823152661324
+      }
+    ]
+  },
+  {
+    "iteration": 12,
+    "accepted": true,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      6,
+      13,
+      1
+    ],
+    "seconds": 146.76878190040588,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.649803505706787,
+        "value_loss": 0.18705587844848634
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.6438661575317384,
+        "value_loss": 0.15146604961156845
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.6400032917022704,
+        "value_loss": 0.13999147911071777
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.636276452255249,
+        "value_loss": 0.13239925221204757
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.6301325050354003,
+        "value_loss": 0.12856645196080208
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.628960940170288,
+        "value_loss": 0.12581724742650985
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.6254182323455812,
+        "value_loss": 0.12479738172292709
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.616893946456909,
+        "value_loss": 0.12294222242832184
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.619702585220337,
+        "value_loss": 0.121267490786314
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.615828398132324,
+        "value_loss": 0.12185215356945991
+      }
+    ]
+  },
+  {
+    "iteration": 13,
+    "accepted": false,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      13,
+      6,
+      1
+    ],
+    "seconds": 145.08880949020386,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.6371939369201662,
+        "value_loss": 0.17585904091000557
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.629636763381958,
+        "value_loss": 0.14968871409296988
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.6349523654937745,
+        "value_loss": 0.13859427221417428
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.627483676147461,
+        "value_loss": 0.131858938986063
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.6229162258148193,
+        "value_loss": 0.13036243080496787
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.61618768081665,
+        "value_loss": 0.12556143468022346
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.6142759517669676,
+        "value_loss": 0.12224482898116112
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.6093506023406983,
+        "value_loss": 0.11898307442069053
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.612134317398071,
+        "value_loss": 0.12069865009188652
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.5987030723571776,
+        "value_loss": 0.1153042383044958
+      }
+    ]
+  },
+  {
+    "iteration": 14,
+    "accepted": true,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      7,
+      13,
+      0
+    ],
+    "seconds": 148.46359777450562,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.655909069061279,
+        "value_loss": 0.24037003136873245
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.6519340396881104,
+        "value_loss": 0.18695841702222823
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.640556404495239,
+        "value_loss": 0.16319776436686514
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.6385126735687257,
+        "value_loss": 0.15330588855743407
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.6275593082427977,
+        "value_loss": 0.1455550849199295
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.623772301483154,
+        "value_loss": 0.13604773261547087
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.6272679553985596,
+        "value_loss": 0.1358080609500408
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.621936181640625,
+        "value_loss": 0.13083025686144828
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.6164665519714356,
+        "value_loss": 0.12587148651480676
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.619757376098633,
+        "value_loss": 0.12575901100635528
+      }
+    ]
+  },
+  {
+    "iteration": 15,
+    "accepted": false,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      10,
+      10,
+      0
+    ],
+    "seconds": 151.69423580169678,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.6386024559020997,
+        "value_loss": 0.16797522732019424
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.631332563781738,
+        "value_loss": 0.1421172021508217
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.6312521488189695,
+        "value_loss": 0.13271079345345496
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.626244344329834,
+        "value_loss": 0.12682911639809608
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.6235692459106446,
+        "value_loss": 0.12289585749506951
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.6215498336791994,
+        "value_loss": 0.12253819373250008
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.6137925434112548,
+        "value_loss": 0.12018199483752251
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.6143300144195556,
+        "value_loss": 0.1144566912651062
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.6070622520446776,
+        "value_loss": 0.11354615091979503
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.606171304702759,
+        "value_loss": 0.11228897646665573
+      }
+    ]
+  },
+  {
+    "iteration": 16,
+    "accepted": false,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      11,
+      9,
+      0
+    ],
+    "seconds": 144.23293280601501,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.6483461479187014,
+        "value_loss": 0.20487490910291672
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.639845372772217,
+        "value_loss": 0.15934876489043237
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.6332374225616455,
+        "value_loss": 0.14127307981848716
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.6305058574676514,
+        "value_loss": 0.12981367059350013
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.6257105655670165,
+        "value_loss": 0.1268239605486393
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.616008669281006,
+        "value_loss": 0.12312069145441056
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.6070414127349855,
+        "value_loss": 0.12044733454883098
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.6063972064971925,
+        "value_loss": 0.11457243923842907
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.6031969856262207,
+        "value_loss": 0.11321219937205315
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.602878200531006,
+        "value_loss": 0.11109552048444749
+      }
+    ]
+  },
+  {
+    "iteration": 17,
+    "accepted": true,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      6,
+      13,
+      1
+    ],
+    "seconds": 149.98485612869263,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.676570068359375,
+        "value_loss": 0.2462990009903908
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.661740356063843,
+        "value_loss": 0.17754964492321015
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.6492519584655763,
+        "value_loss": 0.15231089544892312
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.6507608726501464,
+        "value_loss": 0.140598244959116
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.636235844039917,
+        "value_loss": 0.13548164974451066
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.634098231887817,
+        "value_loss": 0.12601678225398064
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.628640591812134,
+        "value_loss": 0.12652243411540984
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.6205053688049316,
+        "value_loss": 0.11874946002364159
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.6135254013061524,
+        "value_loss": 0.11593931198716163
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.614768147277832,
+        "value_loss": 0.11324237583875656
+      }
+    ]
+  },
+  {
+    "iteration": 18,
+    "accepted": true,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      8,
+      12,
+      0
+    ],
+    "seconds": 146.68569040298462,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.6278759223937986,
+        "value_loss": 0.15259816397428513
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.626356623840332,
+        "value_loss": 0.13048135137856007
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.6183232845306397,
+        "value_loss": 0.12040486073791981
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.6095087665557863,
+        "value_loss": 0.11850677410662175
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.607863874053955,
+        "value_loss": 0.1123521191060543
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.5994894325256346,
+        "value_loss": 0.1104006303012371
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.604697203063965,
+        "value_loss": 0.1092912620127201
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.6013736000061036,
+        "value_loss": 0.1043870084375143
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.594742395401001,
+        "value_loss": 0.10247809988558293
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.59098614692688,
+        "value_loss": 0.1017795297652483
+      }
+    ]
+  },
+  {
+    "iteration": 19,
+    "accepted": false,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      11,
+      9,
+      0
+    ],
+    "seconds": 146.99326133728027,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.604622863006592,
+        "value_loss": 0.17417883729338646
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.5989288547515867,
+        "value_loss": 0.13790240389704705
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.597645825958252,
+        "value_loss": 0.12756217330694197
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.588735149765015,
+        "value_loss": 0.11805795683264732
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.5865704540252685,
+        "value_loss": 0.11345313616394996
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.5769648612976073,
+        "value_loss": 0.10939731464982033
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.575708211517334,
+        "value_loss": 0.1084646445453167
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.5741441219329833,
+        "value_loss": 0.10420999394357204
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.574973881149292,
+        "value_loss": 0.1039197162926197
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.5700096633911134,
+        "value_loss": 0.10347976245880126
+      }
+    ]
+  },
+  {
+    "iteration": 20,
+    "accepted": true,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      5,
+      15,
+      0
+    ],
+    "seconds": 145.5772454738617,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.6122079605102537,
+        "value_loss": 0.21143262165784835
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.601405055618286,
+        "value_loss": 0.16036903672218322
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.5963353302001955,
+        "value_loss": 0.1414669502198696
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.5887594032287597,
+        "value_loss": 0.12961343193650246
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.589643632888794,
+        "value_loss": 0.124092228192091
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.5786267223358155,
+        "value_loss": 0.11843418206572533
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.581100171661377,
+        "value_loss": 0.1158850205898285
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.5655926528930664,
+        "value_loss": 0.11089194920063018
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.5675272438049315,
+        "value_loss": 0.11368232173919678
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.5701503005981445,
+        "value_loss": 0.11168664243817329
+      }
+    ]
+  },
+  {
+    "iteration": 21,
+    "accepted": true,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      7,
+      12,
+      1
+    ],
+    "seconds": 144.22364687919617,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.580953831100464,
+        "value_loss": 0.1731955226302147
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.5814420375823977,
+        "value_loss": 0.14121653336882592
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.5695903930664064,
+        "value_loss": 0.12707502878904342
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.5709700187683104,
+        "value_loss": 0.11875966547131539
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.5661248191833494,
+        "value_loss": 0.11532359667122365
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.5574129566192627,
+        "value_loss": 0.10709031935334205
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.556417197418213,
+        "value_loss": 0.1080075928747654
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.5558185832977296,
+        "value_loss": 0.10531881914436818
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.5509363357543946,
+        "value_loss": 0.1037772491067648
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.5447110858917235,
+        "value_loss": 0.10407097450196744
+      }
+    ]
+  },
+  {
+    "iteration": 22,
+    "accepted": false,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      10,
+      8,
+      2
+    ],
+    "seconds": 147.73942804336548,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.5609310756683348,
+        "value_loss": 0.15768501844406127
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.559320799636841,
+        "value_loss": 0.13294887568950653
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.5573186500549316,
+        "value_loss": 0.1228173039495945
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.556365516281128,
+        "value_loss": 0.11578801199793816
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.5474386875152586,
+        "value_loss": 0.11070643942952156
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.537707822418213,
+        "value_loss": 0.1075621396124363
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.5455037799835205,
+        "value_loss": 0.10731213473677635
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.531477019119263,
+        "value_loss": 0.10190400259792805
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.5315298984527588,
+        "value_loss": 0.10078929605782032
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.526502452850342,
+        "value_loss": 0.10084868068397045
+      }
+    ]
+  },
+  {
+    "iteration": 23,
+    "accepted": true,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      8,
+      11,
+      1
+    ],
+    "seconds": 145.9899606704712,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.580383509063721,
+        "value_loss": 0.21582739433050155
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.5723217239379883,
+        "value_loss": 0.166517768150568
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.566472864151001,
+        "value_loss": 0.14226507756114007
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.556975603485107,
+        "value_loss": 0.13179849801659585
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.561069752883911,
+        "value_loss": 0.12686867069602012
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.554752922439575,
+        "value_loss": 0.1189862694054842
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.5482023765563966,
+        "value_loss": 0.11554103808403016
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.544973550796509,
+        "value_loss": 0.11033732590973377
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.541083861160278,
+        "value_loss": 0.10854627111554147
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.539314161300659,
+        "value_loss": 0.1050036339789629
+      }
+    ]
+  },
+  {
+    "iteration": 24,
+    "accepted": true,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      9,
+      10,
+      1
+    ],
+    "seconds": 150.7032287120819,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.558658554840088,
+        "value_loss": 0.1402006135493517
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.5578850151062014,
+        "value_loss": 0.12410878409743309
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.5494751529693604,
+        "value_loss": 0.11556653503775596
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.545176159286499,
+        "value_loss": 0.11189048212766647
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.5445010341644285,
+        "value_loss": 0.10730189243257046
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.5356245250701903,
+        "value_loss": 0.10726409569233655
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.534262117385864,
+        "value_loss": 0.10201068589985371
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.5328705780029295,
+        "value_loss": 0.10410558263063431
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.5327053787231444,
+        "value_loss": 0.10211254798471928
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.528873575592041,
+        "value_loss": 0.10074892604351043
+      }
+    ]
+  },
+  {
+    "iteration": 25,
+    "accepted": true,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      9,
+      10,
+      1
+    ],
+    "seconds": 147.34890913963318,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.5298824298858644,
+        "value_loss": 0.15025443162322044
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.5286474491119386,
+        "value_loss": 0.1285026067972183
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.5302726402282714,
+        "value_loss": 0.12006865485906601
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.526418758773804,
+        "value_loss": 0.11643557952344417
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.5231083332061766,
+        "value_loss": 0.11212393121421337
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.514722731781006,
+        "value_loss": 0.10906500426530838
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.513894142913818,
+        "value_loss": 0.10584042693376541
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.5093777576446534,
+        "value_loss": 0.10489451341032982
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.509394892501831,
+        "value_loss": 0.10320741471201181
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.5030982730865476,
+        "value_loss": 0.10200441065728665
+      }
+    ]
+  },
+  {
+    "iteration": 26,
+    "accepted": true,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      9,
+      11,
+      0
+    ],
+    "seconds": 144.4393916130066,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.5059766292572023,
+        "value_loss": 0.1321705145597458
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.511403161621094,
+        "value_loss": 0.11738726136386395
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.5044404666900633,
+        "value_loss": 0.11088678425252438
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.503253959655762,
+        "value_loss": 0.10391886551380157
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.4974137966156005,
+        "value_loss": 0.10395343454778194
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.4919021957397463,
+        "value_loss": 0.10174062185883521
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.4902469860076906,
+        "value_loss": 0.10120008254647254
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.487062139129639,
+        "value_loss": 0.09823361721634864
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.4800926403045653,
+        "value_loss": 0.09959581478238105
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.4814453842163084,
+        "value_loss": 0.0989352849751711
+      }
+    ]
+  },
+  {
+    "iteration": 27,
+    "accepted": false,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      10,
+      9,
+      1
+    ],
+    "seconds": 143.01518034934998,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.501460437774658,
+        "value_loss": 0.11848720041513443
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.4917205684661865,
+        "value_loss": 0.10322052903473378
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.4912934867858887,
+        "value_loss": 0.09896154735088349
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.483233751296997,
+        "value_loss": 0.09340289493501186
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.479088186645508,
+        "value_loss": 0.09116163183152676
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.470282225418091,
+        "value_loss": 0.09036216102838517
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.4711887939453123,
+        "value_loss": 0.0922344300866127
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.4668332633972168,
+        "value_loss": 0.08705445493012667
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.4695826084136963,
+        "value_loss": 0.08765553051531315
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.4566511096954344,
+        "value_loss": 0.08765215366184712
+      }
+    ]
+  },
+  {
+    "iteration": 28,
+    "accepted": true,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      9,
+      11,
+      0
+    ],
+    "seconds": 142.95980668067932,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.521429032897949,
+        "value_loss": 0.13525720928311347
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.513224864959717,
+        "value_loss": 0.10977631914019585
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.5008701503753663,
+        "value_loss": 0.09885226508826017
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.4935696537017824,
+        "value_loss": 0.09682787548601628
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.490726734161377,
+        "value_loss": 0.09232787440419198
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.4886461917877196,
+        "value_loss": 0.09260294076800346
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.4814309825897216,
+        "value_loss": 0.08932116840481757
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.475838591003418,
+        "value_loss": 0.08725912882089615
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.4724988876342775,
+        "value_loss": 0.08522442391812801
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.470497342300415,
+        "value_loss": 0.08851152920126915
+      }
+    ]
+  },
+  {
+    "iteration": 29,
+    "accepted": false,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      10,
+      10,
+      0
+    ],
+    "seconds": 143.47501873970032,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.4934211071014403,
+        "value_loss": 0.1499636253103614
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.4864077205657957,
+        "value_loss": 0.13117010070085525
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.484378993988037,
+        "value_loss": 0.1198791238874197
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.4829805656433104,
+        "value_loss": 0.11174323271811008
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.4733347930908205,
+        "value_loss": 0.10836431983113289
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.471739823913574,
+        "value_loss": 0.10431551645994186
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.4705245975494385,
+        "value_loss": 0.10015552887767554
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.4651509090423582,
+        "value_loss": 0.09432369058951735
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.4631791919708252,
+        "value_loss": 0.0931207225471735
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.45711803855896,
+        "value_loss": 0.08948239192664623
+      }
+    ]
+  },
+  {
+    "iteration": 30,
+    "accepted": true,
+    "wins": 20,
+    "losses": 0,
+    "draws": 0,
+    "black": [
+      10,
+      0,
+      0
+    ],
+    "white": [
+      10,
+      0,
+      0
+    ],
+    "update": [
+      9,
+      11,
+      0
+    ],
+    "seconds": 144.50145959854126,
+    "samples": 80000,
+    "training_losses": [
+      {
+        "epoch": 1,
+        "policy_loss": 2.5077939403533938,
+        "value_loss": 0.16298997851610184
+      },
+      {
+        "epoch": 2,
+        "policy_loss": 2.4945499145507815,
+        "value_loss": 0.13580554302334785
+      },
+      {
+        "epoch": 3,
+        "policy_loss": 2.4939144760131837,
+        "value_loss": 0.12710819003582
+      },
+      {
+        "epoch": 4,
+        "policy_loss": 2.4866928146362306,
+        "value_loss": 0.11822682273685932
+      },
+      {
+        "epoch": 5,
+        "policy_loss": 2.482384192276001,
+        "value_loss": 0.11180375229716301
+      },
+      {
+        "epoch": 6,
+        "policy_loss": 2.47816014213562,
+        "value_loss": 0.10803885819017887
+      },
+      {
+        "epoch": 7,
+        "policy_loss": 2.47203874130249,
+        "value_loss": 0.0995204808011651
+      },
+      {
+        "epoch": 8,
+        "policy_loss": 2.4723339233398436,
+        "value_loss": 0.09639764521420002
+      },
+      {
+        "epoch": 9,
+        "policy_loss": 2.4751495010375977,
+        "value_loss": 0.09705210224688053
+      },
+      {
+        "epoch": 10,
+        "policy_loss": 2.4606591888427736,
+        "value_loss": 0.08722773806452751
+      }
+    ]
+  }
+]

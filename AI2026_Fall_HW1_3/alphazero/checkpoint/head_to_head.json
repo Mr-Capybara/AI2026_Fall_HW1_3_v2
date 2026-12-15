@@ -1,0 +1,332 @@
+{
+  "arguments": {
+    "mlp": "checkpoint/mlp_7x7_3layers_exfeat_1",
+    "mynet": "checkpoint/mynet",
+    "games": 50,
+    "search": 96,
+    "workers": 10,
+    "device": "cpu",
+    "seed": 2023010372,
+    "output": "checkpoint/head_to_head.json"
+  },
+  "summary": {
+    "mlp": {
+      "mlp": 2,
+      "mynet": 23,
+      "draw": 0
+    },
+    "mynet": {
+      "mlp": 1,
+      "mynet": 24,
+      "draw": 0
+    },
+    "all": {
+      "mlp": 3,
+      "mynet": 47,
+      "draw": 0
+    }
+  },
+  "games": [
+    {
+      "index": 0,
+      "seed": 2023010372,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 1,
+      "seed": 2023010373,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 2,
+      "seed": 2023010374,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 3,
+      "seed": 2023010375,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 4,
+      "seed": 2023010376,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 5,
+      "seed": 2023010377,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 6,
+      "seed": 2023010378,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 7,
+      "seed": 2023010379,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 8,
+      "seed": 2023010380,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 9,
+      "seed": 2023010381,
+      "black": "mlp",
+      "winner": "mlp"
+    },
+    {
+      "index": 10,
+      "seed": 2023010382,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 11,
+      "seed": 2023010383,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 12,
+      "seed": 2023010384,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 13,
+      "seed": 2023010385,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 14,
+      "seed": 2023010386,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 15,
+      "seed": 2023010387,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 16,
+      "seed": 2023010388,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 17,
+      "seed": 2023010389,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 18,
+      "seed": 2023010390,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 19,
+      "seed": 2023010391,
+      "black": "mlp",
+      "winner": "mlp"
+    },
+    {
+      "index": 20,
+      "seed": 2023010392,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 21,
+      "seed": 2023010393,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 22,
+      "seed": 2023010394,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 23,
+      "seed": 2023010395,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 24,
+      "seed": 2023010396,
+      "black": "mlp",
+      "winner": "mynet"
+    },
+    {
+      "index": 25,
+      "seed": 2023010397,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 26,
+      "seed": 2023010398,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 27,
+      "seed": 2023010399,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 28,
+      "seed": 2023010400,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 29,
+      "seed": 2023010401,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 30,
+      "seed": 2023010402,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 31,
+      "seed": 2023010403,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 32,
+      "seed": 2023010404,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 33,
+      "seed": 2023010405,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 34,
+      "seed": 2023010406,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 35,
+      "seed": 2023010407,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 36,
+      "seed": 2023010408,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 37,
+      "seed": 2023010409,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 38,
+      "seed": 2023010410,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 39,
+      "seed": 2023010411,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 40,
+      "seed": 2023010412,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 41,
+      "seed": 2023010413,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 42,
+      "seed": 2023010414,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 43,
+      "seed": 2023010415,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 44,
+      "seed": 2023010416,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 45,
+      "seed": 2023010417,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 46,
+      "seed": 2023010418,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 47,
+      "seed": 2023010419,
+      "black": "mynet",
+      "winner": "mlp"
+    },
+    {
+      "index": 48,
+      "seed": 2023010420,
+      "black": "mynet",
+      "winner": "mynet"
+    },
+    {
+      "index": 49,
+      "seed": 2023010421,
+      "black": "mynet",
+      "winner": "mynet"
+    }
+  ],
+  "seconds": 27.600516319274902
+}

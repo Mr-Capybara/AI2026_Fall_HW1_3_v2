@@ -1,0 +1,23 @@
+{
+  "random_threshold_met": true,
+  "mynet_beats_mlp": true,
+  "mynet_max_winrate": 1.0,
+  "duel": {
+    "mlp": {
+      "mlp": 2,
+      "mynet": 23,
+      "draw": 0
+    },
+    "mynet": {
+      "mlp": 1,
+      "mynet": 24,
+      "draw": 0
+    },
+    "all": {
+      "mlp": 3,
+      "mynet": 47,
+      "draw": 0
+    }
+  },
+  "model_bytes": 361034
+}

@@ -1,0 +1,63 @@
+{
+  "arguments": {
+    "model": "mynet",
+    "iterations": 30,
+    "train_games": 20,
+    "update_games": 20,
+    "eval_games": 20,
+    "search": 96,
+    "workers": 10,
+    "worker_device": "cpu",
+    "device": "cuda",
+    "threads": 1,
+    "epochs": 10,
+    "batch_size": 128,
+    "lr": 0.001,
+    "queue_length": 80000,
+    "seed": 0,
+    "checkpoint": null,
+    "elo_games": 10,
+    "elo_window": 2,
+    "skip_elo": false
+  },
+  "training": {
+    "lr": 0.001,
+    "dropout": 0.3,
+    "epochs": 10,
+    "batch_size": 128,
+    "weight_decay": 0.0001
+  },
+  "model": {
+    "linear_hidden": [
+      256,
+      128
+    ],
+    "dropout": 0.3,
+    "channels": 32,
+    "n_blocks": 4,
+    "value_hidden": 64
+  },
+  "alphazero": {
+    "n_train_iter": 30,
+    "n_match_train": 20,
+    "max_queue_length": 80000,
+    "n_match_update": 20,
+    "n_match_eval": 20,
+    "update_threshold": 0.501,
+    "n_search": 96,
+    "temperature": 1.0,
+    "C": 1.0,
+    "checkpoint_path": "checkpoint/mynet"
+  },
+  "device": "cuda",
+  "cpu": "x86_64",
+  "python": "3.10.18",
+  "torch": "2.6.0+cu118",
+  "numpy": "2.2.6",
+  "started_at": "2026-12-15T12:30:51.158278+08:00",
+  "parameters": 83773,
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "training_seconds": 4024.918283224106,
+  "total_seconds": 4819.463176012039,
+  "finished_at": "2026-12-15T13:51:11.113814+08:00"
+}

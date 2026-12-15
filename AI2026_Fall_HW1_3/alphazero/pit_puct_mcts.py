@@ -84,62 +84,63 @@ def multi_match(game:BaseGame, player1:PUCTPlayer, player2:PUCTPlayer, n_match=1
     latter_play = n_p1_win - first_play[0], n_p2_win - first_play[1], n_draw - first_play[2]
     return (n_p1_win, n_p2_win, n_draw), first_play, latter_play
 
-if __name__ == '__main__':
-    
-    # env = GoGame(7, obs_mode="extra_feature") # "extra_feature" only compatible with MynetModel, LinearModel, MLPNet
-    env = GoGame(7)
-    
-    device = 'cuda' if torch.cuda.is_available() else 'cpu'
-    
-    MLP_mcts_config = PUCTMCTSConfig(
-        n_search=240, 
-        temperature=1.0, 
-        C=1.0,
-    )
-    MLP_model_config = BaseNetConfig(
-        linear_hidden=[256, 128]
-    )
-    
-    MLP_net = MLPNet(env.observation_size, env.action_space_size, MLP_model_config, device=device)
-    MLP_net = ModelTrainer(env.observation_size, env.action_space_size, MLP_net, ModelTrainingConfig())
-    MLP_net.load_checkpoint("checkpoint/mlp_7x7_3layers_exfeat_1", "best.pth.tar")
-    # 两边都用确定性策略时，同一先后手的每盘棋完全一样，统计没有意义；
-    # 这里按 MCTS 访问次数分布采样落子，让对局有变化
-    MLP_puct_player = PUCTPlayer(MLP_mcts_config, MLP_net, deterministic=False)
+def _init_match_worker(mlp_path, mynet_path, search, device):
+    global _match_env, _match_players
+    torch.set_num_threads(1)
+    _match_env = GoGame(7)
+    _match_players = []
+    for cls, config, path in [(MLPNet, BaseNetConfig(linear_hidden=[256, 128]), mlp_path),
+                              (MyNet, ResNetConfig(channels=32, n_blocks=4, value_hidden=64), mynet_path)]:
+        model = ModelTrainer((7, 7), 50, cls((7, 7), 50, config, device), ModelTrainingConfig())
+        model.load_checkpoint(path, "best.pth.tar")
+        _match_players.append(PUCTPlayer(PUCTMCTSConfig(n_search=search, C=1.0, temperature=1.0), model, deterministic=False))
 
-    Mynet_mcts_config = PUCTMCTSConfig(
-        n_search=240,
-        temperature=1.0,
-        C=1.0,
-    )
-    # 需和训练时 alphazero_parallel.py 里的 ResNetConfig 保持一致
-    Mynet_model_config = ResNetConfig(channels=32, n_blocks=4, value_hidden=64)
 
-    Mynet_net = MyNet(env.observation_size, env.action_space_size, Mynet_model_config, device=device)
-    Mynet_net = ModelTrainer(env.observation_size, env.action_space_size, Mynet_net, ModelTrainingConfig())
-    Mynet_net.load_checkpoint("checkpoint/mynet", "best.pth.tar")
-    Mynet_puct_player = PUCTPlayer(Mynet_mcts_config, Mynet_net, deterministic=False)
+def _run_match(task):
+    index, seed, mlp_is_black = task
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    mlp, mynet = _match_players
+    reward = pit(_match_env, mlp if mlp_is_black else mynet, mynet if mlp_is_black else mlp)
+    winner = "draw" if abs(reward) < 0.5 else ("mlp" if (reward > 0) == mlp_is_black else "mynet")
+    return dict(index=index, seed=seed, black="mlp" if mlp_is_black else "mynet", winner=winner)
 
-    np.random.seed(2023010372 % (2**32))
-    torch.manual_seed(0)
 
-    player1_name = "MLP_net"
-    player1 = MLP_puct_player
-    player2_name = "My_net"
-    player2 = Mynet_puct_player
+def main():
+    import argparse
+    import json
+    import time
+    from concurrent.futures import ProcessPoolExecutor
+    from multiprocessing import get_context
+    from pathlib import Path
 
-    n_match = 50
-    
-    results, first_play_results, second_play_results = \
-        multi_match(env, player1, player2, n_match)
-    
-    n_p1_win, n_p2_win, n_draw = results
+    parser = argparse.ArgumentParser(description="Balanced, seeded MLP vs MyNet matches")
+    parser.add_argument("--mlp", default="checkpoint/mlp_7x7_3layers_exfeat_1")
+    parser.add_argument("--mynet", default="checkpoint/mynet")
+    parser.add_argument("--games", type=int, default=50)
+    parser.add_argument("--search", type=int, default=240)
+    parser.add_argument("--workers", type=int, default=10)
+    parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    parser.add_argument("--seed", type=int, default=2023010372)
+    parser.add_argument("--output", default="checkpoint/head_to_head.json")
+    args = parser.parse_args()
+    if args.games < 2 or args.games % 2 or args.search < 1 or args.workers < 1:
+        parser.error("Use a positive even game count and positive search/worker counts")
+    start = time.time()
+    tasks = [(i, (args.seed + i) % (2**32), i < args.games // 2) for i in range(args.games)]
+    with ProcessPoolExecutor(max_workers=args.workers, mp_context=get_context("spawn"),
+        initializer=_init_match_worker, initargs=(args.mlp, args.mynet, args.search, args.device)) as pool:
+        games = list(tqdm(pool.map(_run_match, tasks), total=args.games, desc="MLP vs MyNet"))
+    summary = {}
+    for black in ["mlp", "mynet", "all"]:
+        subset = [g for g in games if black == "all" or g["black"] == black]
+        summary[black] = {name: sum(g["winner"] == name for g in subset) for name in ["mlp", "mynet", "draw"]}
+    result = dict(arguments=vars(args), summary=summary, games=games, seconds=time.time()-start)
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.output).write_text(json.dumps(result, indent=2), encoding="utf-8")
+    print(json.dumps(summary, indent=2))
+    print(f"Saved {args.output} ({result['seconds']:.1f}s)")
 
-    print(f"{player1_name} 执黑 (前 {n_match//2} 局): win/lose/draw = {first_play_results}")
-    print(f"{player1_name} 执白 (后 {n_match//2} 局): win/lose/draw = {second_play_results}")
 
-    print(f"Player 1 ({player1_name}) win: {n_p1_win} ({n_p1_win/n_match*100:.2f}%)")
-    print(f"Player 2 ({player2_name}) win: {n_p2_win} ({n_p2_win/n_match*100:.2f}%)")
-    print(f"Draw: {n_draw} ({n_draw/n_match*100:.2f}%)")
-    print(f"Player 1 not lose: {n_p1_win+n_draw} ({(n_p1_win+n_draw)/n_match*100:.2f}%)")
-    print(f"Player 2 not lose: {n_p2_win+n_draw} ({(n_p2_win+n_draw)/n_match*100:.2f}%)")
+if __name__ == "__main__":
+    main()

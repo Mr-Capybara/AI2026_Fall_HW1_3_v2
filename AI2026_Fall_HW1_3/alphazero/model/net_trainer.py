@@ -78,10 +78,11 @@ class ModelTrainer():
         return self
     
     def copy(self):
-        return ModelTrainer(self.observation_size, self.action_size, self.net.__class__(self.observation_size, self.action_size, self.net.config, self.net.device))
+        return ModelTrainer(self.observation_size, self.action_size, self.net.__class__(self.observation_size, self.action_size, self.net.config, self.net.device), self.config)
     
     def train(self, examples):
-        optimizer = optim.Adam(self.net.parameters(), weight_decay=self.config.weight_decay)
+        optimizer = optim.Adam(self.net.parameters(), lr=self.config.lr, weight_decay=self.config.weight_decay)
+        self.last_train_metrics = []
         t = tqdm(range(self.config.epochs), desc='Training Net')
         for epoch in t:
             # logger.info('EPOCH ::: ' + str(epoch + 1))
@@ -107,12 +108,13 @@ class ModelTrainer():
                 # record loss
                 pi_losses.update(l_pi.item(), observations.size(0))
                 v_losses.update(l_v.item(), observations.size(0))
-                t.set_postfix(Loss_pi=pi_losses, Loss_v=v_losses, progress=f"{bc}/{batch_count}")
+                t.set_postfix(Loss_pi=pi_losses, Loss_v=v_losses, progress=f"{bc}/{batch_count}", refresh=False)
 
                 # compute gradient and do SGD step
                 optimizer.zero_grad()
                 total_loss.backward()
                 optimizer.step()
+            self.last_train_metrics.append(dict(epoch=epoch + 1, policy_loss=pi_losses.avg, value_loss=v_losses.avg))
 
     def predict(self, observation):
         """
@@ -132,7 +134,7 @@ class ModelTrainer():
         return -torch.sum(targets * outputs) / targets.size()[0]
 
     def loss_v(self, targets, outputs):
-        return torch.sum((targets - outputs.view(-1)) ** 2) / targets.size()[0]
+        return torch.mean((targets.reshape(-1) - outputs.reshape(-1)) ** 2)
 
     def save_checkpoint(self, folder='checkpoint', filename='checkpoint.pth.tar'):
         filepath = os.path.join(folder, filename)

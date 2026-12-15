@@ -92,13 +92,16 @@ def execute_episode_worker(
     id:int, 
     seed:int,
     checkpoint_path:str="",
+    worker_device:str="auto",
+    cpu_threads:int=1,
     ):
     logger.debug(f"[Worker {id}] Initializing worker {id}")
     st0 = time.time()
     env_builder = dill.loads(env_builder)
     net_builder = dill.loads(net_builder)
     root_env:BaseGame = env_builder()
-    if torch.cuda.is_available():
+    torch.set_num_threads(cpu_threads)
+    if worker_device != "cpu" and torch.cuda.is_available():
         num_gpu = torch.cuda.device_count()
         gpu_id = (id + 1) % num_gpu
         logger.debug(f"[Worker {id}] num_gpu={num_gpu} id={id} gpu={gpu_id}")
@@ -160,8 +163,8 @@ def execute_episode_worker(
                 if command == 'pit_opp':
                     n_run = int(args)
                     logger.debug(f"[Worker {id}] Start evaluating for {int(args)} round")
-                    last_mcts_player = PUCTPlayer(mcts_config, opp_net, deterministic=True)
-                    current_mcts_player = PUCTPlayer(mcts_config, net, deterministic=True)
+                    last_mcts_player = PUCTPlayer(mcts_config, opp_net, deterministic=False)
+                    current_mcts_player = PUCTPlayer(mcts_config, net, deterministic=False)
                     ret = multi_match(root_env.fork(), last_mcts_player, current_mcts_player, n_run, disable_tqdm=True)
                     logger.debug(f"[Worker {id}] Finished evaluating for {int(args)} round")
                     conn.send(ret)
@@ -187,7 +190,7 @@ def execute_episode_worker(
             conn.close()
 
 class AlphaZeroParallel:
-    def __init__(self, env:BaseGame, net_builder, config:AlphaZeroConfig, n_worker:int, seed:int=None):
+    def __init__(self, env:BaseGame, net_builder, config:AlphaZeroConfig, n_worker:int, seed:int=None, worker_device:str="auto", cpu_threads:int=1):
         self.env = env
         self.net = net_builder()
         self.last_net = self.net.copy()
@@ -219,7 +222,9 @@ class AlphaZeroParallel:
                 self.mcts_config,
                 i,
                 seed + i,
-                self.config.checkpoint_path
+                self.config.checkpoint_path,
+                worker_device,
+                cpu_threads,
             ),
         ) for i, (_, child_conn) in enumerate(self.pipes)]
         logger.debug(f"[AlphaZeroParallel] Created {self.n_worker} workers")
@@ -306,8 +311,14 @@ class AlphaZeroParallel:
         return result
     
     def learn(self):
+        metrics = []
         self.net.save_checkpoint(folder=self.config.checkpoint_path, filename='best.pth.tar')
         self.net.save_checkpoint(folder=self.config.checkpoint_path, filename=f'iter_{0:04d}.pth.tar')
+        baseline, _, _ = self.evaluate()
+        metrics.append(dict(iteration=0, accepted=True, wins=baseline[0], losses=baseline[1], draws=baseline[2], seconds=0.0))
+        metrics_path = os.path.join(self.config.checkpoint_path, 'training_metrics.json')
+        with open(metrics_path, 'w') as f:
+            json.dump(metrics, f, indent=2)
         for iter in range(1, self.config.n_train_iter + 1):
             st = time.time()
             logger.info(f"------ Start Self-Play Iteration {iter} ------")
@@ -339,15 +350,21 @@ class AlphaZeroParallel:
             win_rate = result[1] / total_win_lose if total_win_lose > 0 else 1
             logger.info(f"[EVALUATION RESULT]: currrent_win{result[1]}, last_win{result[0]}, draw{result[2]}; win_rate={win_rate:.3f}")
             
-            if win_rate > self.config.update_threshold:
+            accepted = win_rate > self.config.update_threshold
+            if accepted:
                 self.net.save_checkpoint(folder=self.config.checkpoint_path, filename='best.pth.tar')
                 self.net.save_checkpoint(folder=self.config.checkpoint_path, filename=f'iter_{iter:04d}.pth.tar')
                 logger.info(f"[ACCEPT NEW MODEL]")
-                self.evaluate()
             else:
                 self.net.load_checkpoint(folder=self.config.checkpoint_path, filename='best.pth.tar')
                 logger.info(f"[REJECT NEW MODEL]")
-            logger.info(f"------ Finished Self-Play Iteration {iter} in {time.time()-st:.3f}s ------\n")
+            # 每轮都评测当前 best，包括未接受更新的轮次，完整保留训练轨迹。
+            baseline, first, second = self.evaluate()
+            elapsed = time.time() - st
+            metrics.append(dict(iteration=iter, accepted=accepted, wins=baseline[0], losses=baseline[1], draws=baseline[2], black=list(first), white=list(second), update=list(result), seconds=elapsed, samples=len(train_data), training_losses=self.net.last_train_metrics))
+            with open(metrics_path, 'w') as f:
+                json.dump(metrics, f, indent=2)
+            logger.info(f"------ Finished Self-Play Iteration {iter} in {elapsed:.3f}s ------\n")
     
     def round_robin(self, K:int=20, window_size:int=None):
         assert K % 2 == 0
@@ -396,129 +413,5 @@ class AlphaZeroParallel:
 
 
 if __name__ == "__main__":
-    from env import *
-    import torch
-    
-    MASTER_SEED = 0
-    random.seed(MASTER_SEED)
-    np.random.seed(MASTER_SEED)
-    torch.manual_seed(MASTER_SEED)
-    
-    # 用法：python alphazero_parallel.py mlp   或   python alphazero_parallel.py mynet
-    MODEL_TYPE = sys.argv[1] if len(sys.argv) > 1 else "mlp"
-    assert MODEL_TYPE in ("mlp", "mynet")
-
-    if MODEL_TYPE == "mlp":
-        # MLP Config
-        config = AlphaZeroConfig(
-            n_train_iter=30,
-            n_match_train=20,
-            n_match_update=20,
-            n_match_eval=20,
-            max_queue_length=80000,
-            update_threshold=0.501,
-            n_search=240,
-            temperature=1.0,
-            C=1.0,
-            checkpoint_path="checkpoint/mlp_7x7_3layers_exfeat_1"
-        )
-        model_training_config = ModelTrainingConfig(
-            epochs=10,
-            batch_size=128,
-            lr=0.0001,
-            weight_decay=0.001
-        )
-        model_config = BaseNetConfig(
-            linear_hidden=[256, 128]
-        )
-    else:
-        # MyNet (ResNet) Config
-        config = AlphaZeroConfig(
-            n_train_iter=30,
-            n_match_train=20,
-            n_match_update=20,
-            n_match_eval=20,
-            max_queue_length=80000,
-            update_threshold=0.501,
-            n_search=240,
-            temperature=1.0,
-            C=1.0,
-            checkpoint_path="checkpoint/mynet"
-        )
-        model_training_config = ModelTrainingConfig(
-            epochs=10,
-            batch_size=128,
-            lr=0.0001,
-            weight_decay=0.0001
-        )
-        model_config = ResNetConfig(channels=32, n_blocks=4, value_hidden=64, dropout=0.3)
-
-    logger.setLevel(logging.INFO)
-    os.makedirs(config.checkpoint_path, exist_ok=True)
-    file_handler = logging.FileHandler(os.path.join(config.checkpoint_path, "log.txt"))
-    file_handler.setLevel(logging.INFO)
-    logger.addHandler(file_handler)
-
-    # Linear Config
-    # config = AlphaZeroConfig(
-    #     n_train_iter=30,
-    #     n_match_train=20,
-    #     n_match_update=10,
-    #     n_match_eval=10,
-    #     max_queue_length=80000,
-    #     update_threshold=0.001,
-    #     n_search=240, 
-    #     temperature=1.0, 
-    #     C=1.0,
-    #     checkpoint_path="checkpoint/linear_7x7_exfeat_norm_1"
-    # )
-    # model_training_config = ModelTrainingConfig(
-    #     epochs=10,
-    #     batch_size=128,
-    #     lr=0.0001,
-    #     weight_decay=0.001
-    # )
-    # model_config = BaseNetConfig()
-    
-    assert config.n_match_update % 2 == 0
-    assert config.n_match_eval % 2 == 0
-    device = 'cuda' if torch.cuda.is_available() else 'cpu'
-    
-    # env = GoGame(7, obs_mode="extra_feature") # "extra_feature" only compatible with NumpyLinearModel, LinearModel, MLPNet
-    env = GoGame(7)
-    
-    def base_function(X: np.ndarray) -> np.ndarray:
-        ret = []
-        for b in range(X.shape[0]):
-            x = X[b]
-            x_square = x ** 2
-            ret.append(np.concatenate(([1], x, x_square)))
-        return np.stack(ret, axis=0)
-    
-    def net_builder(device=device):
-        # Deep Neural Network
-        if MODEL_TYPE == "mynet":
-            net = MyNet(env.observation_size, env.action_space_size, model_config, device=device)
-        else:
-            net = MLPNet(env.observation_size, env.action_space_size, model_config, device=device)
-        net = ModelTrainer(env.observation_size, env.action_space_size, net, model_training_config)
-
-        # Numpy Linear Model
-        # net = NumpyLinearModel(env.observation_size, env.action_space_size, model_config, device=device, base_function=None)
-        # net = NumpyLinearModelTrainer(env.observation_size, env.action_space_size, net, model_training_config)
-        return net
-
-    # 默认取 CPU 核数减 1，最多 10 个；内存或显存不够时手动调小
-    N_WORKER = max(1, min(10, (os.cpu_count() or 2) - 1))
-    alphazero = AlphaZeroParallel(env, net_builder, config, N_WORKER, seed=MASTER_SEED)
-    alphazero.learn()
-    
-    # Evaluate and calculate elo score of each checkpoint
-    results = alphazero.round_robin(20, window_size=5) # increase window size if available
-    match_data_path = os.path.join(config.checkpoint_path, "eval_results_temp.json")
-    with open(match_data_path, "w") as f:
-        json.dump(results, f)
-    draw_elo_curve(match_data_path, os.path.join(config.checkpoint_path, "elo.png"))
-    
-    # Shut down 
-    alphazero.close()
+    from train_hw4 import main
+    main()

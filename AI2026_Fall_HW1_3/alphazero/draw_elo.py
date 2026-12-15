@@ -13,7 +13,7 @@ def calc_elo(data:list[dict]):
     player2idx = {p: i for i, p in enumerate(players)}
     num_players = len(players)
     
-    elo_scores = nn.Parameter(torch.zeros(num_players)) 
+    elo_scores = nn.Parameter(torch.full((num_players,), BASELINE_ELO))
     first_move_bias = nn.Parameter(torch.tensor(0.0))
     
     optimizer = optim.Adam([elo_scores, first_move_bias], lr=20)
@@ -30,11 +30,12 @@ def calc_elo(data:list[dict]):
             
             prob_black_win = 1 / (1 + 10 ** (-delta / 400))
             prob_white_win = 1 - prob_black_win
-            prob_draw = torch.clamp(1 - prob_black_win - prob_white_win, min=1e-6)
-            
-            if item["p1_win"] > 0: all_loss.append(-torch.log(prob_black_win + 1e-6)*item["p1_win"])
-            if item["p2_win"] > 0: all_loss.append(-torch.log(prob_white_win + 1e-6)*item["p2_win"])
-            if item["draw"] > 0: all_loss.append(-torch.log(prob_draw + 1e-6)*item["draw"])
+            # 采用 Elo 的半胜记分：和棋同时给双方半个胜场。
+            # 原实现把和棋概率恒定截到 1e-6，导致和棋不影响棋力拟合。
+            black_points = item["p1_win"] + 0.5 * item["draw"]
+            white_points = item["p2_win"] + 0.5 * item["draw"]
+            if black_points > 0: all_loss.append(-torch.log(prob_black_win + 1e-6) * black_points)
+            if white_points > 0: all_loss.append(-torch.log(prob_white_win + 1e-6) * white_points)
         
         loss = torch.stack(all_loss).mean()
         
@@ -45,12 +46,21 @@ def calc_elo(data:list[dict]):
     return players, elo_scores.cpu().tolist()
 
 def draw(file_path:str, save_path:str="elo.png"):
+    from pathlib import Path
     with open(file_path, "r") as f:
         d = json.load(f)
     players, elo_scores = calc_elo(d)
     steps = [int(int(''.join(filter(str.isdigit, player)))) for player in players]
     plt.plot(steps, elo_scores)
+    plt.xlabel("Training iteration")
+    plt.ylabel("Elo (Random = 1000)")
+    plt.grid(alpha=0.25)
+    plt.tight_layout()
     plt.savefig(save_path)
+    plt.close()
+    Path(save_path).with_suffix('.json').write_text(json.dumps([
+        dict(checkpoint=p, iteration=s, elo=e) for p, s, e in zip(players, steps, elo_scores)
+    ], indent=2))
     print(f"elo curve saved to {save_path}")
 
 

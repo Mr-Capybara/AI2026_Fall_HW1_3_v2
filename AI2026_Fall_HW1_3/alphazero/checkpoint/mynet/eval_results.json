@@ -1,0 +1,758 @@
+[
+  {
+    "p1": "iter_0002.pth.tar",
+    "p2": "iter_0000.pth.tar",
+    "p1_win": 0,
+    "p2_win": 5,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0000.pth.tar",
+    "p2": "iter_0002.pth.tar",
+    "p1_win": 2,
+    "p2_win": 2,
+    "draw": 1
+  },
+  {
+    "p1": "iter_0004.pth.tar",
+    "p2": "iter_0000.pth.tar",
+    "p1_win": 3,
+    "p2_win": 2,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0000.pth.tar",
+    "p2": "iter_0004.pth.tar",
+    "p1_win": 0,
+    "p2_win": 5,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0004.pth.tar",
+    "p2": "iter_0002.pth.tar",
+    "p1_win": 4,
+    "p2_win": 1,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0002.pth.tar",
+    "p2": "iter_0004.pth.tar",
+    "p1_win": 3,
+    "p2_win": 2,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0006.pth.tar",
+    "p2": "iter_0002.pth.tar",
+    "p1_win": 5,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0002.pth.tar",
+    "p2": "iter_0006.pth.tar",
+    "p1_win": 1,
+    "p2_win": 3,
+    "draw": 1
+  },
+  {
+    "p1": "iter_0006.pth.tar",
+    "p2": "iter_0004.pth.tar",
+    "p1_win": 3,
+    "p2_win": 1,
+    "draw": 1
+  },
+  {
+    "p1": "iter_0004.pth.tar",
+    "p2": "iter_0006.pth.tar",
+    "p1_win": 3,
+    "p2_win": 2,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0008.pth.tar",
+    "p2": "iter_0004.pth.tar",
+    "p1_win": 5,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0004.pth.tar",
+    "p2": "iter_0008.pth.tar",
+    "p1_win": 1,
+    "p2_win": 4,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0008.pth.tar",
+    "p2": "iter_0006.pth.tar",
+    "p1_win": 4,
+    "p2_win": 1,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0006.pth.tar",
+    "p2": "iter_0008.pth.tar",
+    "p1_win": 4,
+    "p2_win": 1,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0010.pth.tar",
+    "p2": "iter_0006.pth.tar",
+    "p1_win": 4,
+    "p2_win": 0,
+    "draw": 1
+  },
+  {
+    "p1": "iter_0006.pth.tar",
+    "p2": "iter_0010.pth.tar",
+    "p1_win": 1,
+    "p2_win": 3,
+    "draw": 1
+  },
+  {
+    "p1": "iter_0010.pth.tar",
+    "p2": "iter_0008.pth.tar",
+    "p1_win": 3,
+    "p2_win": 2,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0008.pth.tar",
+    "p2": "iter_0010.pth.tar",
+    "p1_win": 2,
+    "p2_win": 3,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0011.pth.tar",
+    "p2": "iter_0008.pth.tar",
+    "p1_win": 4,
+    "p2_win": 0,
+    "draw": 1
+  },
+  {
+    "p1": "iter_0008.pth.tar",
+    "p2": "iter_0011.pth.tar",
+    "p1_win": 2,
+    "p2_win": 3,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0011.pth.tar",
+    "p2": "iter_0010.pth.tar",
+    "p1_win": 2,
+    "p2_win": 2,
+    "draw": 1
+  },
+  {
+    "p1": "iter_0010.pth.tar",
+    "p2": "iter_0011.pth.tar",
+    "p1_win": 2,
+    "p2_win": 3,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0012.pth.tar",
+    "p2": "iter_0010.pth.tar",
+    "p1_win": 3,
+    "p2_win": 2,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0010.pth.tar",
+    "p2": "iter_0012.pth.tar",
+    "p1_win": 3,
+    "p2_win": 2,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0012.pth.tar",
+    "p2": "iter_0011.pth.tar",
+    "p1_win": 3,
+    "p2_win": 2,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0011.pth.tar",
+    "p2": "iter_0012.pth.tar",
+    "p1_win": 5,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0014.pth.tar",
+    "p2": "iter_0011.pth.tar",
+    "p1_win": 4,
+    "p2_win": 1,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0011.pth.tar",
+    "p2": "iter_0014.pth.tar",
+    "p1_win": 2,
+    "p2_win": 2,
+    "draw": 1
+  },
+  {
+    "p1": "iter_0014.pth.tar",
+    "p2": "iter_0012.pth.tar",
+    "p1_win": 4,
+    "p2_win": 1,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0012.pth.tar",
+    "p2": "iter_0014.pth.tar",
+    "p1_win": 1,
+    "p2_win": 3,
+    "draw": 1
+  },
+  {
+    "p1": "iter_0017.pth.tar",
+    "p2": "iter_0012.pth.tar",
+    "p1_win": 5,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0012.pth.tar",
+    "p2": "iter_0017.pth.tar",
+    "p1_win": 1,
+    "p2_win": 4,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0017.pth.tar",
+    "p2": "iter_0014.pth.tar",
+    "p1_win": 5,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0014.pth.tar",
+    "p2": "iter_0017.pth.tar",
+    "p1_win": 1,
+    "p2_win": 4,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0018.pth.tar",
+    "p2": "iter_0014.pth.tar",
+    "p1_win": 3,
+    "p2_win": 2,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0014.pth.tar",
+    "p2": "iter_0018.pth.tar",
+    "p1_win": 1,
+    "p2_win": 4,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0018.pth.tar",
+    "p2": "iter_0017.pth.tar",
+    "p1_win": 3,
+    "p2_win": 2,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0017.pth.tar",
+    "p2": "iter_0018.pth.tar",
+    "p1_win": 3,
+    "p2_win": 2,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0020.pth.tar",
+    "p2": "iter_0017.pth.tar",
+    "p1_win": 4,
+    "p2_win": 0,
+    "draw": 1
+  },
+  {
+    "p1": "iter_0017.pth.tar",
+    "p2": "iter_0020.pth.tar",
+    "p1_win": 3,
+    "p2_win": 2,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0020.pth.tar",
+    "p2": "iter_0018.pth.tar",
+    "p1_win": 3,
+    "p2_win": 2,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0018.pth.tar",
+    "p2": "iter_0020.pth.tar",
+    "p1_win": 4,
+    "p2_win": 1,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0021.pth.tar",
+    "p2": "iter_0018.pth.tar",
+    "p1_win": 4,
+    "p2_win": 1,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0018.pth.tar",
+    "p2": "iter_0021.pth.tar",
+    "p1_win": 2,
+    "p2_win": 3,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0021.pth.tar",
+    "p2": "iter_0020.pth.tar",
+    "p1_win": 4,
+    "p2_win": 1,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0020.pth.tar",
+    "p2": "iter_0021.pth.tar",
+    "p1_win": 3,
+    "p2_win": 2,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0023.pth.tar",
+    "p2": "iter_0020.pth.tar",
+    "p1_win": 5,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0020.pth.tar",
+    "p2": "iter_0023.pth.tar",
+    "p1_win": 4,
+    "p2_win": 1,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0023.pth.tar",
+    "p2": "iter_0021.pth.tar",
+    "p1_win": 5,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0021.pth.tar",
+    "p2": "iter_0023.pth.tar",
+    "p1_win": 3,
+    "p2_win": 2,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0024.pth.tar",
+    "p2": "iter_0021.pth.tar",
+    "p1_win": 4,
+    "p2_win": 1,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0021.pth.tar",
+    "p2": "iter_0024.pth.tar",
+    "p1_win": 3,
+    "p2_win": 2,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0024.pth.tar",
+    "p2": "iter_0023.pth.tar",
+    "p1_win": 4,
+    "p2_win": 1,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0023.pth.tar",
+    "p2": "iter_0024.pth.tar",
+    "p1_win": 5,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0025.pth.tar",
+    "p2": "iter_0023.pth.tar",
+    "p1_win": 5,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0023.pth.tar",
+    "p2": "iter_0025.pth.tar",
+    "p1_win": 0,
+    "p2_win": 4,
+    "draw": 1
+  },
+  {
+    "p1": "iter_0025.pth.tar",
+    "p2": "iter_0024.pth.tar",
+    "p1_win": 5,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0024.pth.tar",
+    "p2": "iter_0025.pth.tar",
+    "p1_win": 4,
+    "p2_win": 1,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0026.pth.tar",
+    "p2": "iter_0024.pth.tar",
+    "p1_win": 5,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0024.pth.tar",
+    "p2": "iter_0026.pth.tar",
+    "p1_win": 2,
+    "p2_win": 3,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0026.pth.tar",
+    "p2": "iter_0025.pth.tar",
+    "p1_win": 5,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0025.pth.tar",
+    "p2": "iter_0026.pth.tar",
+    "p1_win": 4,
+    "p2_win": 1,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0028.pth.tar",
+    "p2": "iter_0025.pth.tar",
+    "p1_win": 5,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0025.pth.tar",
+    "p2": "iter_0028.pth.tar",
+    "p1_win": 4,
+    "p2_win": 0,
+    "draw": 1
+  },
+  {
+    "p1": "iter_0028.pth.tar",
+    "p2": "iter_0026.pth.tar",
+    "p1_win": 5,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0026.pth.tar",
+    "p2": "iter_0028.pth.tar",
+    "p1_win": 5,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0030.pth.tar",
+    "p2": "iter_0026.pth.tar",
+    "p1_win": 5,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0026.pth.tar",
+    "p2": "iter_0030.pth.tar",
+    "p1_win": 4,
+    "p2_win": 1,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0030.pth.tar",
+    "p2": "iter_0028.pth.tar",
+    "p1_win": 5,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0028.pth.tar",
+    "p2": "iter_0030.pth.tar",
+    "p1_win": 4,
+    "p2_win": 0,
+    "draw": 1
+  },
+  {
+    "p1": "iter_0000.pth.tar",
+    "p2": "baseline",
+    "p1_win": 10,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "baseline",
+    "p2": "iter_0000.pth.tar",
+    "p1_win": 2,
+    "p2_win": 8,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0002.pth.tar",
+    "p2": "baseline",
+    "p1_win": 8,
+    "p2_win": 2,
+    "draw": 0
+  },
+  {
+    "p1": "baseline",
+    "p2": "iter_0002.pth.tar",
+    "p1_win": 1,
+    "p2_win": 9,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0004.pth.tar",
+    "p2": "baseline",
+    "p1_win": 10,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "baseline",
+    "p2": "iter_0004.pth.tar",
+    "p1_win": 0,
+    "p2_win": 10,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0006.pth.tar",
+    "p2": "baseline",
+    "p1_win": 10,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "baseline",
+    "p2": "iter_0006.pth.tar",
+    "p1_win": 0,
+    "p2_win": 10,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0008.pth.tar",
+    "p2": "baseline",
+    "p1_win": 10,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "baseline",
+    "p2": "iter_0008.pth.tar",
+    "p1_win": 0,
+    "p2_win": 10,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0010.pth.tar",
+    "p2": "baseline",
+    "p1_win": 10,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "baseline",
+    "p2": "iter_0010.pth.tar",
+    "p1_win": 0,
+    "p2_win": 10,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0011.pth.tar",
+    "p2": "baseline",
+    "p1_win": 10,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "baseline",
+    "p2": "iter_0011.pth.tar",
+    "p1_win": 0,
+    "p2_win": 10,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0012.pth.tar",
+    "p2": "baseline",
+    "p1_win": 10,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "baseline",
+    "p2": "iter_0012.pth.tar",
+    "p1_win": 0,
+    "p2_win": 10,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0014.pth.tar",
+    "p2": "baseline",
+    "p1_win": 10,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "baseline",
+    "p2": "iter_0014.pth.tar",
+    "p1_win": 0,
+    "p2_win": 10,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0017.pth.tar",
+    "p2": "baseline",
+    "p1_win": 10,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "baseline",
+    "p2": "iter_0017.pth.tar",
+    "p1_win": 0,
+    "p2_win": 10,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0018.pth.tar",
+    "p2": "baseline",
+    "p1_win": 10,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "baseline",
+    "p2": "iter_0018.pth.tar",
+    "p1_win": 0,
+    "p2_win": 10,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0020.pth.tar",
+    "p2": "baseline",
+    "p1_win": 10,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "baseline",
+    "p2": "iter_0020.pth.tar",
+    "p1_win": 0,
+    "p2_win": 10,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0021.pth.tar",
+    "p2": "baseline",
+    "p1_win": 10,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "baseline",
+    "p2": "iter_0021.pth.tar",
+    "p1_win": 0,
+    "p2_win": 10,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0023.pth.tar",
+    "p2": "baseline",
+    "p1_win": 10,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "baseline",
+    "p2": "iter_0023.pth.tar",
+    "p1_win": 0,
+    "p2_win": 10,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0024.pth.tar",
+    "p2": "baseline",
+    "p1_win": 10,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "baseline",
+    "p2": "iter_0024.pth.tar",
+    "p1_win": 0,
+    "p2_win": 10,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0025.pth.tar",
+    "p2": "baseline",
+    "p1_win": 10,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "baseline",
+    "p2": "iter_0025.pth.tar",
+    "p1_win": 0,
+    "p2_win": 10,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0026.pth.tar",
+    "p2": "baseline",
+    "p1_win": 10,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "baseline",
+    "p2": "iter_0026.pth.tar",
+    "p1_win": 0,
+    "p2_win": 10,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0028.pth.tar",
+    "p2": "baseline",
+    "p1_win": 10,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "baseline",
+    "p2": "iter_0028.pth.tar",
+    "p1_win": 0,
+    "p2_win": 10,
+    "draw": 0
+  },
+  {
+    "p1": "iter_0030.pth.tar",
+    "p2": "baseline",
+    "p1_win": 10,
+    "p2_win": 0,
+    "draw": 0
+  },
+  {
+    "p1": "baseline",
+    "p2": "iter_0030.pth.tar",
+    "p1_win": 0,
+    "p2_win": 10,
+    "draw": 0
+  }
+]

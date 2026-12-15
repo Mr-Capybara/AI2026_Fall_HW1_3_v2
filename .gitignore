@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+experiment_backups/
+submission/
+*.zip
+!2023010372_尹泽华_hw3.zip
+report.html
+experiment_status.json
+experiment_status.tmp
+实验状态.md
