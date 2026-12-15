@@ -50,7 +50,12 @@ class PUCTMCTS:
         输入使用当前行动方视角；无需增加批次维。合法掩码由框架处理。
         """
         # BEGIN STUDENT TODO: Q3B-evaluate
-        raise NotImplementedError("请完成 Q3B-evaluate")
+        env = node.env
+        obs = env.compute_canonical_form_obs(env.observation, env.current_player)
+        prior, value = self.model.predict(np.asarray(obs))
+        prior = np.asarray(prior, dtype=float).reshape(-1)
+        value = float(np.asarray(value).reshape(-1)[0])
+        return prior, value
         # END STUDENT TODO
 
     def _expand(self, node):
@@ -64,7 +69,13 @@ class PUCTMCTS:
     def puct_action_select(self, node):
         """Q3B：选择合法动作中 Q + C P sqrt(max(1,ΣN))/(1+N) 最大者。"""
         # BEGIN STUDENT TODO: Q3B-select
-        raise NotImplementedError("请完成 Q3B-select")
+        mask = np.asarray(node.action_mask, dtype=bool)
+        n = node.child_N_visit.astype(float)
+        # child_V_total 已经是站在 node 行动方视角累计的价值
+        q = np.divide(node.child_V_total, n, out=np.zeros_like(n), where=n > 0)
+        u = self.config.C * node.child_priors * np.sqrt(max(1.0, n.sum())) / (1.0 + n)
+        score = np.where(mask, q + u, -np.inf)
+        return int(np.argmax(score))
         # END STUDENT TODO
 
     select = puct_action_select

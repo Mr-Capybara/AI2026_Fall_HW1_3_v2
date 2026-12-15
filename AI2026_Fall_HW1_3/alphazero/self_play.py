@@ -9,7 +9,14 @@ def capture_sample(env, policy):
     """保存落子前当前行动方视角的独立副本：obs、policy、player、mask。"""
     policy = legal_policy(policy, env.action_mask)
     # BEGIN STUDENT TODO: Q3C-sample
-    raise NotImplementedError("请完成 Q3C-sample")
+    player = env.current_player
+    obs = env.compute_canonical_form_obs(env.observation, player)
+    return dict(
+        obs=np.array(obs, copy=True),
+        policy=policy.copy(),
+        player=int(player),
+        mask=np.array(env.action_mask, copy=True),
+    )
     # END STUDENT TODO
 
 
@@ -18,7 +25,9 @@ def value_targets(samples, winner):
     if winner not in (-1, 0, 1) or not samples:
         raise ValueError('终局胜方或样本列表非法。')
     # BEGIN STUDENT TODO: Q3C-targets
-    raise NotImplementedError("请完成 Q3C-targets")
+    # 每个样本的价值标签取该样本行动方的视角：自己赢 +1，输 -1，和棋 0
+    players = np.array([s['player'] for s in samples], dtype=float)
+    return (players * winner).reshape(-1, 1)
     # END STUDENT TODO
 
 

@@ -404,34 +404,61 @@ if __name__ == "__main__":
     np.random.seed(MASTER_SEED)
     torch.manual_seed(MASTER_SEED)
     
+    # 用法：python alphazero_parallel.py mlp   或   python alphazero_parallel.py mynet
+    MODEL_TYPE = sys.argv[1] if len(sys.argv) > 1 else "mlp"
+    assert MODEL_TYPE in ("mlp", "mynet")
+
+    if MODEL_TYPE == "mlp":
+        # MLP Config
+        config = AlphaZeroConfig(
+            n_train_iter=30,
+            n_match_train=20,
+            n_match_update=20,
+            n_match_eval=20,
+            max_queue_length=80000,
+            update_threshold=0.501,
+            n_search=240,
+            temperature=1.0,
+            C=1.0,
+            checkpoint_path="checkpoint/mlp_7x7_3layers_exfeat_1"
+        )
+        model_training_config = ModelTrainingConfig(
+            epochs=10,
+            batch_size=128,
+            lr=0.0001,
+            weight_decay=0.001
+        )
+        model_config = BaseNetConfig(
+            linear_hidden=[256, 128]
+        )
+    else:
+        # MyNet (ResNet) Config
+        config = AlphaZeroConfig(
+            n_train_iter=30,
+            n_match_train=20,
+            n_match_update=20,
+            n_match_eval=20,
+            max_queue_length=80000,
+            update_threshold=0.501,
+            n_search=240,
+            temperature=1.0,
+            C=1.0,
+            checkpoint_path="checkpoint/mynet"
+        )
+        model_training_config = ModelTrainingConfig(
+            epochs=10,
+            batch_size=128,
+            lr=0.0001,
+            weight_decay=0.0001
+        )
+        model_config = ResNetConfig(channels=32, n_blocks=4, value_hidden=64, dropout=0.3)
+
     logger.setLevel(logging.INFO)
-    file_handler = logging.FileHandler("log.txt")
+    os.makedirs(config.checkpoint_path, exist_ok=True)
+    file_handler = logging.FileHandler(os.path.join(config.checkpoint_path, "log.txt"))
     file_handler.setLevel(logging.INFO)
     logger.addHandler(file_handler)
-    
-    # MLP Config
-    config = AlphaZeroConfig(
-        n_train_iter=30,
-        n_match_train=20,
-        n_match_update=20,
-        n_match_eval=20,
-        max_queue_length=80000,
-        update_threshold=0.501,
-        n_search=240, 
-        temperature=1.0, 
-        C=1.0,
-        checkpoint_path="checkpoint/mlp_7x7_3layers_exfeat_1"
-    )
-    model_training_config = ModelTrainingConfig(
-        epochs=10,
-        batch_size=128,
-        lr=0.0001,
-        weight_decay=0.001
-    )
-    model_config = BaseNetConfig(
-        linear_hidden=[256, 128]
-    )
-    
+
     # Linear Config
     # config = AlphaZeroConfig(
     #     n_train_iter=30,
@@ -470,16 +497,19 @@ if __name__ == "__main__":
     
     def net_builder(device=device):
         # Deep Neural Network
-        # net = MyNet(env.observation_size, env.action_space_size, model_config, device=device)
-        net = MLPNet(env.observation_size, env.action_space_size, model_config, device=device)
+        if MODEL_TYPE == "mynet":
+            net = MyNet(env.observation_size, env.action_space_size, model_config, device=device)
+        else:
+            net = MLPNet(env.observation_size, env.action_space_size, model_config, device=device)
         net = ModelTrainer(env.observation_size, env.action_space_size, net, model_training_config)
-        
+
         # Numpy Linear Model
         # net = NumpyLinearModel(env.observation_size, env.action_space_size, model_config, device=device, base_function=None)
         # net = NumpyLinearModelTrainer(env.observation_size, env.action_space_size, net, model_training_config)
         return net
-        
-    N_WORKER = 10 # increase this as large as your device can afford
+
+    # 默认取 CPU 核数减 1，最多 10 个；内存或显存不够时手动调小
+    N_WORKER = max(1, min(10, (os.cpu_count() or 2) - 1))
     alphazero = AlphaZeroParallel(env, net_builder, config, N_WORKER, seed=MASTER_SEED)
     alphazero.learn()
     

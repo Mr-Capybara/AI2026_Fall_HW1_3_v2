@@ -59,33 +59,79 @@ class LinearModel(nn.Module):
         v = self.l_v(s)
         return F.log_softmax(pi, dim=1), torch.tanh(v)
     
+class ResNetConfig(BaseNetConfig):
+    def __init__(self, channels:int = 64, n_blocks:int = 4, value_hidden:int = 64, dropout:float = 0.3):
+        super().__init__(dropout=dropout)
+        self.channels = channels
+        self.n_blocks = n_blocks
+        self.value_hidden = value_hidden
+
+
+class ResBlock(nn.Module):
+    def __init__(self, ch):
+        super().__init__()
+        self.conv1 = nn.Conv2d(ch, ch, 3, padding=1, bias=False)
+        self.bn1 = nn.BatchNorm2d(ch)
+        self.conv2 = nn.Conv2d(ch, ch, 3, padding=1, bias=False)
+        self.bn2 = nn.BatchNorm2d(ch)
+
+    def forward(self, x):
+        y = F.relu(self.bn1(self.conv1(x)))
+        y = self.bn2(self.conv2(y))
+        return F.relu(x + y)
+
+
 class MyNet(nn.Module):
+    """小型残差卷积网络（AlphaGo Zero 结构的缩小版）。
+
+    输入是当前行动方视角的棋盘（己方 1，对方 -1，空 0），
+    先拆成 己方/对方/空点/全 1 四个平面，再经过卷积主干和两个输出头。
+    """
     def __init__(self, observation_size:tuple[int, int], action_space_size:int, config:BaseNetConfig, device:torch.device='cpu'):
         super().__init__()
         self.config = config
         self.device = device
-        # 提示：
-        # 1. 参考 MLPNet，定义特征提取部分、策略头和价值头。
-        # 2. 若使用 Transformer，可以将每个棋盘位置作为一个 token，
-        #    加入位置信息，再使用注意力机制提取特征。
-        # 3. 必做题允许调用 nn.TransformerEncoderLayer、nn.TransformerEncoder；
-        #    注意隐藏维度需要能被注意力头数整除。
-        # 4. 网络层和可学习参数应在 __init__ 中定义。
-        ########################
-        # TODO: your code here #
-        ########################
+        assert len(observation_size) == 2, "MyNet 只支持 board 观测模式"
+        self.n, self.m = observation_size
+        ch = getattr(config, 'channels', 64)
+        n_blocks = getattr(config, 'n_blocks', 4)
+        v_hidden = getattr(config, 'value_hidden', 64)
+        n_cells = self.n * self.m
+
+        self.stem = nn.Sequential(
+            nn.Conv2d(4, ch, 3, padding=1, bias=False),
+            nn.BatchNorm2d(ch),
+            nn.ReLU(),
+        )
+        self.blocks = nn.Sequential(*[ResBlock(ch) for _ in range(n_blocks)])
+
+        # 策略头：1x1 卷积降到 2 通道，再全连接到 50 个动作（含 pass）
+        self.policy_conv = nn.Sequential(nn.Conv2d(ch, 2, 1, bias=False), nn.BatchNorm2d(2), nn.ReLU())
+        self.policy_fc = nn.Linear(2 * n_cells, action_space_size)
+
+        # 价值头：1x1 卷积降到 1 通道，全连接 + tanh
+        self.value_conv = nn.Sequential(nn.Conv2d(ch, 1, 1, bias=False), nn.BatchNorm2d(1), nn.ReLU())
+        self.value_fc1 = nn.Linear(n_cells, v_hidden)
+        self.value_fc2 = nn.Linear(v_hidden, 1)
+        self.dropout = nn.Dropout(getattr(config, 'dropout', 0.0))
         self.to(device)
-    
+
+    def make_planes(self, s):
+        s = s.view(-1, self.n, self.m)
+        own = (s > 0.5).float()
+        opp = (s < -0.5).float()
+        empty = 1.0 - own - opp
+        # 全 1 平面让网络在零填充的情况下也能分辨棋盘边缘
+        ones = torch.ones_like(own)
+        return torch.stack([own, opp, empty, ones], dim=1)
+
     def forward(self, s: torch.Tensor):
-        # 提示：
-        # 输入 s 的形状为 [batch_size, board_x, board_y]，
-        # 已转换为当前行动方视角，不需要再次转换。
-        # 提取特征后，分别通过策略头和价值头，输出格式参考 MLPNet：
-        # - 策略：[batch_size, action_space_size]，返回 log_softmax 的结果。
-        #   7×7 棋盘对应50个动作，包括49个落点和一个 pass。
-        # - 价值：[batch_size, 1]，可用 tanh 将输出限制在 [-1, 1]。
-        # 请注意 Transformer 内部的批次维与序列维顺序。
-        ########################
-        # TODO: your code here #
-        return None, None
-        ########################
+        x = self.blocks(self.stem(self.make_planes(s)))
+
+        p = self.policy_conv(x).flatten(1)
+        pi = self.policy_fc(p)
+
+        v = self.value_conv(x).flatten(1)
+        v = self.dropout(F.relu(self.value_fc1(v)))
+        v = self.value_fc2(v)
+        return F.log_softmax(pi, dim=1), torch.tanh(v)
